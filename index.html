@@ -10,25 +10,31 @@
 body{background:#0B1220;color:#fff;overflow-x:hidden}
 .worldmap{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.09;background:url("https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg") center/110% auto no-repeat;filter:invert(1)}
 nav,header,section,footer{position:relative;z-index:2}
-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;position:fixed;top:0;left:0;right:0;background:#0B1220;z-index:20;border-bottom:1px solid #1E3A5F}
-.brand{font-family:Orbitron,sans-serif;font-weight:900;letter-spacing:6px;font-size:20px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;position:fixed;top:0;left:0;right:0;background:#0B1220;z-index:20;border-bottom:1px solid #1E3A5F}
+.brand{font-family:Orbitron,sans-serif;font-weight:900;letter-spacing:6px;font-size:20px;white-space:nowrap}
 .brand span{color:#38BDF8}
-nav a{color:#fff;text-decoration:none;font-weight:700;font-size:13px;margin-left:14px}
-.btn{display:inline-block;background:#38BDF8;color:#04121F;padding:14px 22px;border-radius:10px;text-decoration:none;font-weight:800;border:none;cursor:pointer;will-change:transform}
+.links{display:flex;gap:8px;align-items:center}
+.links a,.btn{display:inline-block;text-decoration:none;font-weight:700;transition:background .35s ease,color .35s ease,border-color .35s ease}
+.links a{padding:8px 14px;border:1px solid #1E3A5F;border-radius:999px;background:#0F1B2E;color:#fff;font-size:13px;white-space:nowrap}
+.btn{background:#38BDF8;color:#04121F;padding:14px 22px;border-radius:10px;font-weight:800}
 .btn.ghost{background:#0F1B2E;color:#fff;border:1px solid #38BDF8}
+@keyframes hoverPelan{0%{transform:translateY(0) scale(1.05)}50%{transform:translateY(-5px) scale(1.07)}100%{transform:translateY(0) scale(1.05)}}
+.links a:hover,.btn:hover{animation:hoverPelan 1.4s ease-in-out infinite;background:#38BDF8;color:#04121F;border-color:#38BDF8}
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 20px 60px;overflow:hidden}
 .layer{position:absolute;border-radius:50%;pointer-events:none}
 .ring1{width:340px;height:340px;border:2px dashed #38BDF8;right:-110px;top:90px;opacity:.8}
 .ring2{width:210px;height:210px;border:1px solid #38BDF8;right:-30px;top:160px;opacity:.5}
-.ring3{width:90px;height:90px;border:10px solid #38BDF8;left:-30px;bottom:100px;opacity:.9}
+.ring3{width:90px;height:90px;border:10px solid #38BDF8;left:-30px;bottom:100px}
 .hero h1{font-family:Orbitron,sans-serif;font-size:38px;line-height:1.15;max-width:760px;position:relative;z-index:2}
 .hero h1 span{color:#38BDF8}
 .hero p{margin-top:18px;color:#B6C3D4;line-height:1.7;max-width:560px;position:relative;z-index:2}
 .cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:2}
 .section{padding:80px 20px;max-width:1000px;margin:0 auto}
-.dash{display:inline-flex;gap:18px;background:#0F1B2E;border:1px solid #38BDF8;border-radius:12px;padding:10px 16px;margin-bottom:18px;opacity:0;transform:translateY(12px);pointer-events:none}
+.dash{display:inline-flex;gap:18px;background:#0F1B2E;border:1px solid #38BDF8;border-radius:12px;padding:10px 16px;margin-bottom:18px;opacity:0;transform:translateY(12px);transition:opacity .35s ease}
 .dash b{color:#38BDF8;font-family:Orbitron,sans-serif}
 .dash span{color:#94A3B8;font-size:12px;display:block}
+@keyframes badgePelan{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+.hover-zone:hover .dash{opacity:1;animation:badgePelan 1.8s ease-in-out infinite}
 .section h2{font-size:32px;margin-bottom:12px}
 .sub{color:#B6C3D4;line-height:1.7;margin-bottom:26px;max-width:640px}
 .grid{display:grid;gap:14px}
@@ -42,12 +48,11 @@ nav a{color:#fff;text-decoration:none;font-weight:700;font-size:13px;margin-left
 .big{font-family:Orbitron,sans-serif;font-size:52px;font-weight:900;color:#162A44;white-space:nowrap}
 footer{padding:40px 20px;border-top:1px solid #1E3A5F;color:#94A3B8;text-align:center;line-height:1.8}
 @media(min-width:760px){.hero{padding:120px 40px}.hero h1{font-size:68px}.grid{grid-template-columns:repeat(3,1fr)}.big{font-size:104px}.ring1{width:560px;height:560px}}
-@media(max-width:759px){nav .links{display:none}.dash{opacity:1;transform:none}}
+@media(max-width:900px){.links{display:none}.dash{opacity:1;transform:none;animation:none}}
 </style>
 </head>
 <body>
 <div class="worldmap" id="worldmap"></div>
-
 <nav>
 <div class="brand">ST<span>A</span>RK</div>
 <div class="links"><a href="#identitas">Identitas</a><a href="#arah">Arah</a><a href="#penawaran">Penawaran</a><a href="#bukti">Bukti</a><a href="#tim">Tim</a></div>
@@ -60,18 +65,14 @@ footer{padding:40px 20px;border-top:1px solid #1E3A5F;color:#94A3B8;text-align:c
 <div class="layer ring3 pulse" data-speed="-60"></div>
 <h1 data-speed="40">Teknologi yang <span>beneran bekerja.</span></h1>
 <p data-speed="70">Stark Industries adalah perusahaan teknologi yang fokus pada energi bersih, sistem pertahanan, dan riset terapan sejak 1940.</p>
-<div class="cta" data-speed="90">
-<a class="btn magnetic" href="#identitas">Lihat profil perusahaan</a>
-<a class="btn ghost magnetic" href="#penawaran">Lihat penawaran</a>
-</div>
+<div class="cta" data-speed="90"><a class="btn" href="#identitas">Lihat profil perusahaan</a><a class="btn ghost" href="#penawaran">Lihat penawaran</a></div>
 </header>
 
 <div class="section"><p class="big" id="bigText">STARK INDUSTRIES STARK</p></div>
 
 <section class="section hover-zone" id="identitas">
 <div class="dash"><div><b>1940</b><span>Tahun berdiri</span></div><div><b>3 Kota</b><span>Kantor dan pabrik</span></div><div><b>24 Jam</b><span>Dukungan teknis</span></div></div>
-<h2>Identitas dan kontak</h2>
-<p class="sub">Data resmi perusahaan. Semua kontak di bawah ini aktif di jam kerja.</p>
+<h2>Identitas dan kontak</h2><p class="sub">Data resmi perusahaan. Semua kontak aktif di jam kerja.</p>
 <div class="card">
 <div class="row"><span>Nama resmi</span><b>PT Stark Industries Indonesia</b></div>
 <div class="row"><span>Tahun berdiri</span><b>1940</b></div>
@@ -85,8 +86,7 @@ footer{padding:40px 20px;border-top:1px solid #1E3A5F;color:#94A3B8;text-align:c
 
 <section class="section hover-zone" id="arah">
 <div class="dash"><div><b>Visi</b><span>Energi bersih</span></div><div><b>Misi</b><span>Bikin, uji, kirim</span></div><div><b>Nilai</b><span>Jujur</span></div></div>
-<h2>Arah perusahaan</h2>
-<p class="sub">Didirikan oleh Howard Stark pada 1940 sebagai bengkel riset kecil. Sekarang menjalankan laboratorium, pabrik, dan tim software di tiga kota.</p>
+<h2>Arah perusahaan</h2><p class="sub">Didirikan oleh Howard Stark pada 1940 sebagai bengkel riset kecil. Sekarang menjalankan laboratorium, pabrik, dan tim software di tiga kota.</p>
 <div class="grid">
 <div class="card" data-card="0"><p class="num">Visi</p><h3>Energi bersih untuk semua</h3><p>Setiap gedung dan kota bisa jalan dengan energi bersih dan terjangkau.</p></div>
 <div class="card" data-card="40"><p class="num">Misi</p><h3>Bikin, uji, kirim</h3><p>Kami bikin prototipe, mengujinya di lapangan, lalu mengirimnya ke pelanggan.</p></div>
@@ -96,8 +96,7 @@ footer{padding:40px 20px;border-top:1px solid #1E3A5F;color:#94A3B8;text-align:c
 
 <section class="section hover-zone" id="penawaran">
 <div class="dash"><div><b>3 Lini</b><span>Produk utama</span></div><div><b>60%</b><span>Hemat listrik</span></div><div><b>30 Hari</b><span>Prototipe jadi</span></div></div>
-<h2>Penawaran</h2>
-<p class="sub">Tiga lini utama, masing masing punya tim dan segmen pasar sendiri.</p>
+<h2>Penawaran</h2><p class="sub">Tiga lini utama, masing masing punya tim dan segmen pasar sendiri.</p>
 <div class="grid">
 <div class="card" data-card="0"><p class="num">01</p><h3>Energi bersih</h3><ul><li>Sistem Arc Reactor</li><li>Nol emisi</li><li>Segmen: industri dan properti</li></ul></div>
 <div class="card" data-card="40"><p class="num">02</p><h3>Sistem pertahanan</h3><ul><li>Uji lapangan bersertifikat</li><li>Dukungan 24 jam</li><li>Segmen: pemerintah</li></ul></div>
@@ -107,8 +106,7 @@ footer{padding:40px 20px;border-top:1px solid #1E3A5F;color:#94A3B8;text-align:c
 
 <section class="section hover-zone" id="bukti">
 <div class="dash"><div><b>ISO 9001</b><span>Mutu</span></div><div><b>ISO 14001</b><span>Lingkungan</span></div><div><b>120 MW</b><span>Arc Reactor</span></div></div>
-<h2>Bukti kredibilitas</h2>
-<p class="sub">Proyek, klien, dan pengakuan yang bisa dicek.</p>
+<h2>Bukti kredibilitas</h2><p class="sub">Proyek, klien, dan pengakuan yang bisa dicek.</p>
 <div class="grid">
 <div class="card" data-card="0"><h3>Portofolio</h3><ul><li>Stark Tower nol emisi</li><li>Arc Reactor Bekasi 120 MW</li><li>Jarvis, asisten laboratorium</li></ul></div>
 <div class="card" data-card="40"><h3>Klien dan mitra</h3><ul><li>Kementerian Energi</li><li>Pemerintah Kota Jakarta</li><li>Universitas Indonesia</li></ul></div>
@@ -118,8 +116,7 @@ footer{padding:40px 20px;border-top:1px solid #1E3A5F;color:#94A3B8;text-align:c
 </section>
 
 <section class="section" id="tim">
-<h2>Struktur dan tim</h2>
-<p class="sub">Tim inti yang menjalankan perusahaan setiap hari.</p>
+<h2>Struktur dan tim</h2><p class="sub">Tim inti yang menjalankan perusahaan setiap hari.</p>
 <div class="grid">
 <div class="card" data-card="0"><h3>Tony Stark</h3><p>Direktur Utama, riset dan produk.</p></div>
 <div class="card" data-card="40"><h3>Pepper Potts</h3><p>Direktur Operasional, bisnis dan keuangan.</p></div>
@@ -129,68 +126,35 @@ footer{padding:40px 20px;border-top:1px solid #1E3A5F;color:#94A3B8;text-align:c
 
 <footer id="kontak">
 <div class="brand" style="margin-bottom:10px">ST<span>A</span>RK</div>
-PT Stark Industries Indonesia, Jakarta<br>
-halo@starkindustries.co.id , +62 21 5550 1940<br><br>
-<a class="btn magnetic" href="mailto:halo@starkindustries.co.id">Kirim email</a>
+PT Stark Industries Indonesia, Jakarta<br>halo@starkindustries.co.id , +62 21 5550 1940<br><br>
+<a class="btn" href="mailto:halo@starkindustries.co.id">Kirim email</a>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script type="module">
-  
 import { animate, hover } from "https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm";
 const lenis = new Lenis({ duration: 1.2, smoothWheel: true });
 lenis.on("scroll", ScrollTrigger.update);
 gsap.ticker.add((t) => lenis.raf(t * 1000));
 gsap.ticker.lagSmoothing(0);
 gsap.registerPlugin(ScrollTrigger);
-
-// Lingkaran bergerak terus
 gsap.to(".spin", { rotation: 360, duration: 40, repeat: -1, ease: "none" });
 gsap.to(".spin-rev", { rotation: -360, duration: 28, repeat: -1, ease: "none" });
 gsap.to(".pulse", { scale: 1.18, duration: 1.6, yoyo: true, repeat: -1, ease: "sine.inOut" });
-
-// Peta dunia gerak pelan pas scroll
-gsap.to("#worldmap", { y: 120, ease: "none",
-  scrollTrigger: { start: 0, end: "max", scrub: true } });
-
-// Parallax hero
+gsap.to("#worldmap", { y: 120, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: true } });
 document.querySelectorAll("[data-speed]").forEach((el) => {
-  gsap.to(el, { y: Number(el.dataset.speed), ease: "none",
-    scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true } });
+  gsap.to(el, { y: Number(el.dataset.speed), ease: "none", scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true } });
 });
-gsap.to("#bigText", { xPercent: -35, ease: "none",
-  scrollTrigger: { trigger: "#bigText", start: "top bottom", end: "bottom top", scrub: true } });
+gsap.to("#bigText", { xPercent: -35, ease: "none", scrollTrigger: { trigger: "#bigText", start: "top bottom", end: "bottom top", scrub: true } });
 document.querySelectorAll("[data-card]").forEach((el) => {
-  gsap.fromTo(el, { y: 60 + Number(el.dataset.card), opacity: 0 },
-    { y: 0, opacity: 1, ease: "none",
-      scrollTrigger: { trigger: el, start: "top 95%", end: "top 60%", scrub: true } });
+  gsap.fromTo(el, { y: 60 + Number(el.dataset.card), opacity: 0 }, { y: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: el, start: "top 95%", end: "top 60%", scrub: true } });
 });
-
-// Semua button ngambang bergerak
-document.querySelectorAll(".btn").forEach((btn, i) => {
-  gsap.to(btn, { y: -6, duration: 1.4 + i * 0.2, yoyo: true, repeat: -1, ease: "sine.inOut" });
+hover(".card", (el) => {
+  animate(el, { y: -6 }, { duration: 0.3 });
+  return () => animate(el, { y: 0 }, { duration: 0.3 });
 });
-
-// Button magnetic, ngikutin cursor
-document.querySelectorAll(".magnetic").forEach((btn) => {
-  btn.addEventListener("mousemove", (e) => {
-    const r = btn.getBoundingClientRect();
-    animate(btn, { x: (e.clientX - r.left - r.width / 2) * 0.25, scale: 1.06 }, { duration: 0.3 });
-  });
-  btn.addEventListener("mouseleave", () => animate(btn, { x: 0, scale: 1 }, { duration: 0.4 }));
-});
-
-// Badge dashboard: cursor on muncul, cursor off hilang
-document.querySelectorAll(".hover-zone").forEach((zone) => {
-  const dash = zone.querySelector(".dash");
-  zone.addEventListener("mouseenter", () => animate(dash, { opacity: 1, y: 0 }, { duration: 0.35 }));
-  zone.addEventListener("mouseleave", () => animate(dash, { opacity: 0, y: 12 }, { duration: 0.35 }));
-});
-
 </script>
-
-</style>
 </body>
 </html>
