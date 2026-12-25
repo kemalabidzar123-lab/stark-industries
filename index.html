@@ -395,5 +395,30 @@ window.addEventListener("load", taruhSidebar);
 window.addEventListener("resize", taruhSidebar);
 setTimeout(taruhSidebar, 500);
 </script>
+<style>
+.big{
+  text-align:center !important;
+  white-space:normal !important;
+  font-size:clamp(38px,7vw,96px) !important;
+  line-height:1.1 !important;
+  margin:0 auto !important;
+  animation:kedipPelan 4s ease-in-out infinite;
+}
+@keyframes kedipPelan{
+  0%{opacity:1}
+  50%{opacity:.18}
+  100%{opacity:1}
+}
+</style>
+
+<script>
+// Matikan animasi geser menyamping yang lama
+if (window.gsap) {
+  gsap.killTweensOf("#bigText");
+  gsap.set("#bigText", { clearProps: "transform" });
+}
+const bigText = document.querySelector("#bigText");
+if (bigText) bigText.textContent = "STARK INDUSTRIES";
+</script>
 </body>
 </html>
