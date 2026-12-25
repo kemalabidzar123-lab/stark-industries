@@ -157,4 +157,57 @@ hover(".card", (el) => {
 });
 </script>
 </body>
+<style>
+.sidebar{
+  position:fixed;right:20px;top:96px;width:300px;z-index:15;
+  background:#0A1B30;border:1px solid #1E3A5F;border-radius:20px;padding:24px 22px;
+}
+.sidebar h3{font-size:18px;letter-spacing:2px;padding-bottom:14px;border-bottom:2px solid #38BDF8;margin-bottom:6px}
+.side-item{
+  display:flex;gap:16px;align-items:flex-start;padding:16px 8px;
+  border-bottom:1px solid #1E3A5F;color:#fff;text-decoration:none;border-radius:12px;
+  transition:background .3s ease,transform .3s ease;
+}
+.side-item:last-child{border-bottom:none}
+.side-item .no{
+  font-family:Orbitron,sans-serif;font-size:42px;line-height:1;font-weight:800;
+  color:transparent;-webkit-text-stroke:1px #5A7A99;min-width:34px;
+  transition:color .3s ease,-webkit-text-stroke .3s ease;
+}
+.side-item p{font-size:14px;line-height:1.55;font-weight:600}
+.side-item small{color:#94A3B8;font-weight:400;display:block;margin-top:4px}
+.side-item:hover{background:#0F2A47;transform:translateX(-6px)}
+.side-item:hover .no{color:#38BDF8;-webkit-text-stroke:1px #38BDF8}
+.side-item.aktif{background:#38BDF8;color:#04121F}
+.side-item.aktif small{color:#16405E}
+.side-item.aktif .no{color:#04121F;-webkit-text-stroke:1px #04121F}
+@keyframes klikMantul{
+  0%{transform:scale(1)}40%{transform:scale(.96)}70%{transform:scale(1.03)}100%{transform:scale(1)}
+}
+.side-item.klik{animation:klikMantul .45s ease}
+@media(max-width:1240px){.sidebar{display:none}}
+</style>
+
+<aside class="sidebar" id="sidebar">
+<h3>TERPOPULER</h3>
+<a class="side-item" href="#penawaran"><span class="no">1</span><p>3 Cara Stark Menurunkan Tagihan Listrik Pabrik sampai 60 Persen<small>Penawaran, energi bersih</small></p></a>
+<a class="side-item" href="#bukti"><span class="no">2</span><p>Arc Reactor Bekasi 120 MW, Proyek Terbesar Kami Tahun Ini<small>Bukti kredibilitas</small></p></a>
+<a class="side-item" href="#identitas"><span class="no">3</span><p>Profil Resmi Stark Industries, Berdiri Sejak 1940<small>Identitas dan kontak</small></p></a>
+<a class="side-item" href="#arah"><span class="no">4</span><p>Visi, Misi, dan Nilai yang Kami Pegang Setiap Hari<small>Arah perusahaan</small></p></a>
+<a class="side-item" href="#tim"><span class="no">5</span><p>Kenalan sama Tim Inti di Balik Stark Industries<small>Struktur dan tim</small></p></a>
+</aside>
+
+<script>
+document.querySelectorAll(".side-item").forEach((item) => {
+  item.addEventListener("click", () => {
+    document.querySelectorAll(".side-item").forEach((i) => i.classList.remove("aktif"));
+    item.classList.add("aktif");
+    item.classList.remove("klik");
+    void item.offsetWidth;
+    item.classList.add("klik");
+    const target = document.querySelector(item.getAttribute("href"));
+    if (target) target.scrollIntoView({ behavior: "smooth" });
+  });
+});
+</script>
 </html>
