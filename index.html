@@ -251,78 +251,44 @@ wadah.innerHTML = sosmed.map(([nama, link, ikon]) =>
 ).join("");
 kiri.appendChild(wadah);
 </script>
-/* Menu atas dikasih frame badge */
-nav .links{
-  display:flex;
-  gap:10px;
-  align-items:center;
-}
-nav .links a{
-  margin-left:0 !important;
-  padding:9px 16px;
-  border:1px solid #1E3A5F;
-  border-radius:999px;
-  background:#0F1B2E;
-  color:#FFFFFF;
-  font-size:13px;
-  font-weight:700;
-  transition:transform .35s ease, background .35s ease, border-color .35s ease, color .35s ease;
+<style>
+/* Paksa badge menu atas muncul lagi di laptop */
+@media(min-width:760px){
+  nav{
+    display:flex !important;
+    justify-content:space-between !important;
+    gap:12px;
+  }
+  nav .links{
+    display:flex !important;
+    gap:8px;
+    align-items:center;
+    flex-wrap:nowrap;
+  }
+  nav .links a{
+    display:inline-block !important;
+    padding:8px 13px;
+    border:1px solid #1E3A5F;
+    border-radius:999px;
+    background:#0F1B2E;
+    white-space:nowrap;
+  }
+  .socials{
+    display:flex !important;
+    margin-left:10px;
+    gap:6px;
+  }
+  .socials a{
+    width:30px;
+    height:30px;
+  }
+  .brand{white-space:nowrap}
 }
 
-/* Kena cursor, frame-nya nyala dan gerak pelan */
-@keyframes menuHoverPelan{
-  0%{transform:translateY(0) scale(1.05)}
-  50%{transform:translateY(-4px) scale(1.07)}
-  100%{transform:translateY(0) scale(1.05)}
-}
-nav .links a:hover{
-  background:#38BDF8;
-  border-color:#38BDF8;
-  color:#04121F;
-  animation:menuHoverPelan 1.4s ease-in-out infinite !important;
-}
-
-/* Di HP menu tetep sembunyi, biar ga berantakan */
+/* Di HP badge menu tetep sembunyi biar ga berantakan */
 @media(max-width:759px){
   nav .links{display:none !important}
-}
-
-/* Button diam dulu, ga ada animasi jalan sendiri */
-.btn, nav a, footer a, button{
-  display:inline-block !important;
-  animation:none !important;
-  transition:transform .35s ease, background .35s ease;
-}
-
-/* Gerak pelan cuma pas kena cursor */
-@keyframes buttonHoverPelan{
-  0%{transform:translateY(0) scale(1.04)}
-  50%{transform:translateY(-5px) scale(1.06)}
-  100%{transform:translateY(0) scale(1.04)}
-}
-.btn:hover, nav a:hover, footer a:hover, button:hover{
-  animation:buttonHoverPelan 1.4s ease-in-out infinite !important;
-}
-
-/* Badge dashboard diam dan sembunyi dulu di laptop */
-.dash{
-  transition:opacity .35s ease, transform .35s ease;
-}
-
-/* Cursor masuk section, badge muncul dan gerak pelan */
-@keyframes badgeGerakPelan{
-  0%{transform:translateY(0)}
-  50%{transform:translateY(-6px)}
-  100%{transform:translateY(0)}
-}
-.hover-zone:hover .dash{
-  opacity:1 !important;
-  animation:badgeGerakPelan 1.8s ease-in-out infinite;
-}
-
-/* Cursor langsung di atas badge, geraknya agak lebih kerasa */
-.dash:hover{
-  animation-duration:1s;
+  .socials{display:none !important}
 }
 </style>
 </body>
