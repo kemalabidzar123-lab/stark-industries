@@ -368,5 +368,32 @@ footerBaru.innerHTML = `
 const footerLama = document.querySelector("footer");
 footerLama.replaceWith(footerBaru);
 </script>
+<style>
+@media(min-width:1241px){
+  /* Ruang kanan cuma buat section Identitas, section lain balik lebar */
+  .hero,.section,footer,.bawah{margin-right:auto !important}
+  #identitas{margin-right:340px !important}
+  .sidebar{
+    position:absolute !important;
+    max-height:none !important;
+    overflow:visible !important;
+  }
+}
+</style>
+
+<script>
+function taruhSidebar(){
+  const sidebar = document.querySelector(".sidebar");
+  const identitas = document.querySelector("#identitas");
+  if (!sidebar || !identitas) return;
+  if (window.innerWidth <= 1240) return;
+  const posisi = identitas.getBoundingClientRect().top + window.scrollY;
+  sidebar.style.top = (posisi + 80) + "px";
+  sidebar.style.right = "20px";
+}
+window.addEventListener("load", taruhSidebar);
+window.addEventListener("resize", taruhSidebar);
+setTimeout(taruhSidebar, 500);
+</script>
 </body>
 </html>
