@@ -198,6 +198,7 @@ hover(".card", (el) => {
 </aside>
 
 <script>
+  
 document.querySelectorAll(".side-item").forEach((item) => {
   item.addEventListener("click", () => {
     document.querySelectorAll(".side-item").forEach((i) => i.classList.remove("aktif"));
@@ -208,6 +209,14 @@ document.querySelectorAll(".side-item").forEach((item) => {
     const target = document.querySelector(item.getAttribute("href"));
     if (target) target.scrollIntoView({ behavior: "smooth" });
   });
-});
+}); 
 </script>
+<style>
+@media(min-width:1241px){
+  .hero,.section,footer{margin-right:340px !important}
+  .section{max-width:860px;margin-left:auto}
+  .sidebar{width:300px;right:20px;max-height:calc(100vh - 116px);overflow-y:auto}
+}
+</style>
+</body>
 </html>
