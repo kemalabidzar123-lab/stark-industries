@@ -218,5 +218,155 @@ document.querySelectorAll(".side-item").forEach((item) => {
   .sidebar{width:300px;right:20px;max-height:calc(100vh - 116px);overflow-y:auto}
 }
 </style>
+<style>
+.bawah{padding:70px 20px;max-width:1000px;margin:0 auto;position:relative;z-index:2}
+@media(min-width:1241px){.bawah{margin-right:340px;max-width:860px;margin-left:auto}}
+.bawah h3{font-size:20px;margin-bottom:16px}
+.topics{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+.topic{padding:9px 16px;border:1px solid #1E3A5F;border-radius:999px;background:#0F1B2E;color:#B6C3D4;text-decoration:none;font-size:14px;transition:background .3s ease,color .3s ease}
+.topic:hover{background:#38BDF8;color:#04121F;animation:hoverPelan 1.4s ease-in-out infinite}
+.share{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:24px 0;border-top:1px solid #1E3A5F;border-bottom:1px solid #1E3A5F;margin-bottom:44px}
+.share p{color:#B6C3D4}
+.share-icons{display:flex;gap:10px}
+.share-icons a{width:40px;height:40px;border-radius:50%;background:#13263F;display:flex;align-items:center;justify-content:center;transition:background .3s ease}
+.share-icons img{width:17px;height:17px;filter:invert(1);pointer-events:none}
+.share-icons a:hover{background:#38BDF8;animation:hoverPelan 1.4s ease-in-out infinite}
+.share-icons a:hover img{filter:invert(0)}
+.artikel-grid{display:grid;gap:16px}
+.artikel{background:#0F1B2E;border:1px solid #1E3A5F;border-radius:18px;overflow:hidden;text-decoration:none;color:#fff;transition:transform .35s ease,border-color .35s ease}
+.artikel img{width:100%;height:180px;object-fit:cover;display:block}
+.artikel div{padding:20px}
+.artikel h4{font-size:17px;line-height:1.5}
+.artikel small{color:#94A3B8;display:block;margin-top:10px}
+.artikel:hover{transform:translateY(-8px);border-color:#38BDF8}
+@keyframes klikMantul2{0%{transform:scale(1)}40%{transform:scale(.97)}100%{transform:scale(1)}}
+.artikel.klik,.topic.klik{animation:klikMantul2 .45s ease}
+@media(min-width:760px){.artikel-grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+
+<script>
+const bawah = document.createElement("section");
+bawah.className = "bawah";
+bawah.innerHTML = `
+<h3>Key Topics</h3>
+<div class="topics">
+<a class="topic" href="#identitas">#company profile</a>
+<a class="topic" href="#bukti">#investor</a>
+<a class="topic" href="#bukti">#kredibilitas perusahaan</a>
+<a class="topic" href="#penawaran">#pitch deck</a>
+<a class="topic" href="#arah">#profil bisnis</a>
+</div>
+
+<div class="share">
+<p>Profil ini bermanfaat? Bagikan kepada rekan bisnis Anda.</p>
+<div class="share-icons">
+<a href="https://facebook.com" target="_blank" title="Facebook"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/facebook.svg"></a>
+<a href="https://x.com" target="_blank" title="X"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/x.svg"></a>
+<a href="https://linkedin.com" target="_blank" title="LinkedIn"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/linkedin.svg"></a>
+<a href="https://wa.me" target="_blank" title="WhatsApp"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/whatsapp.svg"></a>
+<a href="https://tiktok.com" target="_blank" title="TikTok"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/tiktok.svg"></a>
+</div>
+</div>
+
+<h3 style="font-size:26px">Artikel Terkait</h3>
+<div class="artikel-grid">
+<a class="artikel" href="#penawaran">
+<img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&q=80" alt="Energi bersih">
+<div><h4>Energi Bersih untuk Pabrik: Mulai dari Mana Dulu?</h4><small>Penawaran, 5 menit baca</small></div>
+</a>
+<a class="artikel" href="#bukti">
+<img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80" alt="Teknologi global">
+<div><h4>Apa Itu Kredibilitas Perusahaan, Mengapa Penting bagi Investor?</h4><small>Bukti kredibilitas, 4 menit baca</small></div>
+</a>
+<a class="artikel" href="#tim">
+<img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80" alt="Tim bisnis">
+<div><h4>Networking Bisnis untuk Pengusaha: Teknik dan Kesalahan yang Harus Dihindari</h4><small>Struktur dan tim, 6 menit baca</small></div>
+</a>
+</div>
+`;
+document.querySelector("footer").before(bawah);
+
+document.querySelectorAll(".artikel,.topic").forEach((el) => {
+  el.addEventListener("click", () => {
+    el.classList.remove("klik");
+    void el.offsetWidth;
+    el.classList.add("klik");
+  });
+});
+</script>
+<style>
+.footer-baru{background:#071426;border-top:1px solid #1E3A5F;position:relative;z-index:2;margin-top:20px}
+.footer-grid{display:grid;gap:36px;padding:64px 24px 44px;max-width:1240px;margin:0 auto}
+.footer-grid h4{color:#38BDF8;letter-spacing:3px;font-size:15px;padding-bottom:14px;border-bottom:1px solid #1E3A5F;margin-bottom:18px}
+.footer-grid a{display:block;color:#C7D6E4;text-decoration:none;padding:7px 0;font-size:15px;transition:color .3s ease,transform .3s ease}
+.footer-grid a:hover{color:#38BDF8;transform:translateX(6px)}
+.footer-desc{color:#C7D6E4;line-height:1.75;margin:18px 0 22px;max-width:300px}
+.footer-sosmed{display:flex;gap:16px}
+.footer-sosmed a{padding:0}
+.footer-sosmed img{width:20px;height:20px;filter:invert(1);opacity:.85}
+.footer-sosmed a:hover img{opacity:1}
+.kontak-item{padding:12px 0;border-bottom:1px solid #13263F;color:#C7D6E4;line-height:1.65;font-size:15px}
+.kontak-item b{color:#fff;font-weight:600}
+.kontak-item span{color:#94A3B8;display:block;font-size:13px}
+.footer-bawah{border-top:1px solid #13263F;padding:20px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1240px;margin:0 auto;color:#7A8A9A;font-size:13px}
+.footer-bawah a{color:#7A8A9A;text-decoration:none}
+.footer-bawah a:hover{color:#38BDF8}
+@media(min-width:900px){.footer-grid{grid-template-columns:1.3fr 1fr 1fr 1.3fr}}
+@media(min-width:1241px){.footer-baru{margin-right:0}}
+</style>
+
+<script>
+const footerBaru = document.createElement("div");
+footerBaru.className = "footer-baru";
+footerBaru.innerHTML = `
+<div class="footer-grid">
+<div>
+<div class="brand" style="font-size:28px">ST<span>A</span>RK</div>
+<p class="footer-desc">Membangun ekosistem teknologi bersih untuk perusahaan Indonesia lewat kolaborasi strategis.</p>
+<div class="footer-sosmed">
+<a href="https://instagram.com" target="_blank" title="Instagram"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/instagram.svg"></a>
+<a href="https://facebook.com" target="_blank" title="Facebook"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/facebook.svg"></a>
+<a href="https://youtube.com" target="_blank" title="YouTube"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/youtube.svg"></a>
+<a href="https://linkedin.com" target="_blank" title="LinkedIn"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/linkedin.svg"></a>
+<a href="https://tiktok.com" target="_blank" title="TikTok"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/tiktok.svg"></a>
+</div>
+</div>
+
+<div>
+<h4>NAVIGASI</h4>
+<a href="#bukti">Berita</a>
+<a href="#penawaran">Agenda</a>
+<a href="#identitas">Direktori</a>
+<a href="#bukti">Galeri Acara</a>
+<a href="#tim">Keanggotaan</a>
+</div>
+
+<div>
+<h4>INFORMASI</h4>
+<a href="#arah">Tentang Kami</a>
+<a href="#kontak">Kebijakan Privasi</a>
+<a href="#kontak">Syarat dan Ketentuan</a>
+<a href="#kontak">Hubungi Kami</a>
+<a href="#penawaran">Pertanyaan Umum</a>
+</div>
+
+<div>
+<h4>BUSINESS CONTACT</h4>
+<div class="kontak-item"><b>PT Stark Industries Indonesia</b></div>
+<div class="kontak-item">Stark Tower, Jl. Teknologi No. 1, Jakarta, DKI Jakarta</div>
+<div class="kontak-item">Phone : +62 21 5550 1940</div>
+<div class="kontak-item"><span>General Inquiry :</span><b>halo@starkindustries.co.id</b></div>
+<div class="kontak-item"><span>Support :</span><b>support@starkindustries.co.id</b></div>
+</div>
+</div>
+
+<div class="footer-bawah">
+<span>© 2026 Stark Industries, Profil Perusahaan</span>
+<span><a href="#kontak">Kebijakan Privasi</a> &nbsp;|&nbsp; <a href="#kontak">Syarat dan Ketentuan</a></span>
+</div>
+`;
+const footerLama = document.querySelector("footer");
+footerLama.replaceWith(footerBaru);
+</script>
 </body>
 </html>
