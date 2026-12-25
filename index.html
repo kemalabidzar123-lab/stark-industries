@@ -189,6 +189,42 @@ document.querySelectorAll(".hover-zone").forEach((zone) => {
 });
 </script>
 <style>
+/* Menu atas dikasih frame badge */
+nav .links{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+nav .links a{
+  margin-left:0 !important;
+  padding:9px 16px;
+  border:1px solid #1E3A5F;
+  border-radius:999px;
+  background:#0F1B2E;
+  color:#FFFFFF;
+  font-size:13px;
+  font-weight:700;
+  transition:transform .35s ease, background .35s ease, border-color .35s ease, color .35s ease;
+}
+
+/* Kena cursor, frame-nya nyala dan gerak pelan */
+@keyframes menuHoverPelan{
+  0%{transform:translateY(0) scale(1.05)}
+  50%{transform:translateY(-4px) scale(1.07)}
+  100%{transform:translateY(0) scale(1.05)}
+}
+nav .links a:hover{
+  background:#38BDF8;
+  border-color:#38BDF8;
+  color:#04121F;
+  animation:menuHoverPelan 1.4s ease-in-out infinite !important;
+}
+
+/* Di HP menu tetep sembunyi, biar ga berantakan */
+@media(max-width:759px){
+  nav .links{display:none !important}
+}
+
 /* Button diam dulu, ga ada animasi jalan sendiri */
 .btn, nav a, footer a, button{
   display:inline-block !important;
