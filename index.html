@@ -138,6 +138,7 @@ halo@starkindustries.co.id , +62 21 5550 1940<br><br>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script type="module">
+  
 import { animate, hover } from "https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm";
 const lenis = new Lenis({ duration: 1.2, smoothWheel: true });
 lenis.on("scroll", ScrollTrigger.update);
@@ -187,8 +188,69 @@ document.querySelectorAll(".hover-zone").forEach((zone) => {
   zone.addEventListener("mouseenter", () => animate(dash, { opacity: 1, y: 0 }, { duration: 0.35 }));
   zone.addEventListener("mouseleave", () => animate(dash, { opacity: 0, y: 12 }, { duration: 0.35 }));
 });
+
 </script>
 <style>
+.socials{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  margin-left:16px;
+}
+.socials a{
+  width:34px;
+  height:34px;
+  display:flex !important;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #1E3A5F;
+  border-radius:50%;
+  background:#0F1B2E;
+  transition:transform .35s ease, background .35s ease, border-color .35s ease;
+}
+.socials img{
+  width:16px;
+  height:16px;
+  filter:invert(1);
+  pointer-events:none;
+}
+@keyframes sosmedHoverPelan{
+  0%{transform:translateY(0) scale(1.08)}
+  50%{transform:translateY(-4px) scale(1.1)}
+  100%{transform:translateY(0) scale(1.08)}
+}
+.socials a:hover{
+  background:#38BDF8;
+  border-color:#38BDF8;
+  animation:sosmedHoverPelan 1.4s ease-in-out infinite !important;
+}
+.socials a:hover img{filter:invert(0)}
+.nav-kiri{display:flex;align-items:center}
+@media(max-width:900px){.socials{display:none}}
+</style>
+
+<script>
+const brand = document.querySelector(".brand");
+const kiri = document.createElement("div");
+kiri.className = "nav-kiri";
+brand.parentNode.insertBefore(kiri, brand);
+kiri.appendChild(brand);
+
+const sosmed = [
+  ["Instagram", "https://instagram.com/", "instagram"],
+  ["Facebook", "https://facebook.com/", "facebook"],
+  ["LinkedIn", "https://linkedin.com/", "linkedin"],
+  ["YouTube", "https://youtube.com/", "youtube"],
+  ["TikTok", "https://tiktok.com/", "tiktok"]
+];
+
+const wadah = document.createElement("div");
+wadah.className = "socials";
+wadah.innerHTML = sosmed.map(([nama, link, ikon]) =>
+  `<a href="${link}" target="_blank" title="${nama}"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/${ikon}.svg" alt="${nama}"></a>`
+).join("");
+kiri.appendChild(wadah);
+</script>
 /* Menu atas dikasih frame badge */
 nav .links{
   display:flex;
