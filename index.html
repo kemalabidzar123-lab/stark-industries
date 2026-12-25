@@ -1,114 +1,158 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Stark Industries</title>
+<title>Stark Industries, Profil Perusahaan</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#0B1220;color:#fff;overflow-x:hidden}
-nav{display:flex;justify-content:space-between;padding:18px 20px;position:fixed;top:0;left:0;right:0;background:#0B1220;z-index:20;border-bottom:1px solid #1E3A5F}
-nav b{letter-spacing:3px}
-nav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;position:fixed;top:0;left:0;right:0;background:#0B1220;z-index:20;border-bottom:1px solid #1E3A5F}
+nav b{letter-spacing:3px;font-size:15px}
+nav a{color:#fff;text-decoration:none;font-weight:700;font-size:13px;margin-left:14px}
 .hero{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:center;padding:110px 20px 60px;overflow:hidden}
 .layer{position:absolute;border-radius:50%;pointer-events:none}
 .ring1{width:340px;height:340px;border:2px solid #38BDF8;right:-120px;top:90px;opacity:.7}
-.ring2{width:200px;height:200px;border:1px solid #1E3A5F;right:-40px;top:160px}
-.dot{width:90px;height:90px;background:#38BDF8;left:-30px;bottom:90px;opacity:.9}
-.hero h1{font-size:46px;line-height:1.05;max-width:720px;position:relative;z-index:2}
+.ring2{width:200px;height:200px;border:1px solid #1E3A5F;right:-40px;top:170px}
+.dot{width:90px;height:90px;background:#38BDF8;left:-30px;bottom:90px}
+.hero h1{font-size:44px;line-height:1.05;max-width:720px;position:relative;z-index:2}
 .hero h1 span{color:#38BDF8}
-.hero p{margin-top:18px;color:#94A3B8;line-height:1.7;max-width:540px;position:relative;z-index:2}
+.hero p{margin-top:18px;color:#94A3B8;line-height:1.7;max-width:560px;position:relative;z-index:2}
 .btn{display:inline-block;margin-top:26px;background:#38BDF8;color:#04121F;padding:14px 22px;border-radius:10px;text-decoration:none;font-weight:800;width:fit-content;position:relative;z-index:2}
-.section{padding:90px 20px;max-width:1000px;margin:0 auto;position:relative}
-.section h2{font-size:34px;margin-bottom:12px}
-.sub{color:#94A3B8;line-height:1.7;margin-bottom:28px;max-width:600px}
+.section{padding:80px 20px;max-width:1000px;margin:0 auto}
+.section h2{font-size:32px;margin-bottom:12px}
+.sub{color:#94A3B8;line-height:1.7;margin-bottom:26px;max-width:640px}
 .grid{display:grid;gap:14px}
-.card{background:#0F1B2E;border:1px solid #1E3A5F;border-radius:16px;padding:24px;min-height:180px}
-.card h3{margin-bottom:8px}
-.card p{color:#94A3B8;line-height:1.65;font-size:14px}
-.num{color:#38BDF8;font-weight:800;margin-bottom:16px}
-.big{font-size:64px;font-weight:900;color:#13263F;line-height:1;white-space:nowrap}
-footer{padding:40px 20px;border-top:1px solid #1E3A5F;color:#94A3B8;text-align:center}
+.card{background:#0F1B2E;border:1px solid #1E3A5F;border-radius:16px;padding:24px}
+.card h3{margin-bottom:8px;font-size:18px}
+.card p,.card li{color:#94A3B8;line-height:1.65;font-size:14px}
+.card ul{padding-left:18px}
+.num{color:#38BDF8;font-weight:800;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #1E3A5F}
+.row span{color:#94A3B8}
+.row b{text-align:right}
+.big{font-size:58px;font-weight:900;color:#13263F;line-height:1;white-space:nowrap}
+.quote{font-size:17px;color:#fff;line-height:1.7}
+footer{padding:40px 20px;border-top:1px solid #1E3A5F;color:#94A3B8;text-align:center;line-height:1.8}
+footer a{color:#38BDF8;text-decoration:none;font-weight:800}
 @media(min-width:760px){
 .hero{padding:120px 40px}
-.hero h1{font-size:84px}
+.hero h1{font-size:80px}
 .grid{grid-template-columns:repeat(3,1fr)}
-.big{font-size:120px}
+.grid2{grid-template-columns:1fr 1fr}
+.big{font-size:116px}
 .ring1{width:560px;height:560px;right:-80px}
+nav .links{display:block}
 }
+@media(max-width:759px){nav .links{display:none}}
 </style>
 </head>
 <body>
-<nav><b>STARK</b><a href="#services">Services</a></nav>
+<nav>
+<b>STARK</b>
+<div class="links">
+<a href="#identitas">Identitas</a><a href="#arah">Arah</a><a href="#penawaran">Penawaran</a><a href="#bukti">Bukti</a><a href="#tim">Tim</a>
+</div>
+<a href="#kontak">Kontak</a>
+</nav>
 
 <header class="hero" id="hero">
 <div class="layer ring1" data-speed="-120"></div>
 <div class="layer ring2" data-speed="80"></div>
 <div class="layer dot" data-speed="-60"></div>
-<h1 data-speed="40">We build technology that <span>actually works.</span></h1>
-<p data-speed="70">Stark Industries designs energy systems, defense technology, and software for teams that need results, not promises.</p>
-<a class="btn" data-speed="90" href="#services">See what we do</a>
+<h1 data-speed="40">Teknologi yang <span>beneran bekerja.</span></h1>
+<p data-speed="70">Stark Industries adalah perusahaan teknologi yang fokus pada energi bersih, sistem pertahanan, dan riset terapan sejak 1940.</p>
+<a class="btn" data-speed="90" href="#identitas">Lihat profil perusahaan</a>
 </header>
 
 <div class="section"><p class="big" id="bigText">STARK INDUSTRIES STARK</p></div>
 
-<section class="section" id="services">
-<h2>Services</h2>
-<p class="sub">Three core areas. No filler, no buzzwords.</p>
-<div class="grid">
-<div class="card" data-card="0"><p class="num">01</p><h3>Clean Energy</h3><p>Arc reactor systems for factories, buildings, and cities.</p></div>
-<div class="card" data-card="40"><p class="num">02</p><h3>Defense Systems</h3><p>Hardware and software built to protect people first.</p></div>
-<div class="card" data-card="80"><p class="num">03</p><h3>Research</h3><p>Prototypes tested in the lab, then tested in the real world.</p></div>
+<section class="section" id="identitas">
+<h2>Identitas dan kontak</h2>
+<p class="sub">Data resmi perusahaan. Semua kontak di bawah ini aktif dan bisa dihubungi di jam kerja.</p>
+<div class="card">
+<div class="row"><span>Nama resmi</span><b>PT Stark Industries Indonesia</b></div>
+<div class="row"><span>Tahun berdiri</span><b>1940</b></div>
+<div class="row"><span>Alamat kantor</span><b>Stark Tower, Jl. Teknologi No. 1, Jakarta</b></div>
+<div class="row"><span>Alamat pabrik</span><b>Kawasan Industri Stark, Bekasi, Jawa Barat</b></div>
+<div class="row"><span>Email</span><b>halo@starkindustries.co.id</b></div>
+<div class="row"><span>Telepon</span><b>+62 21 5550 1940</b></div>
+<div class="row"><span>Situs web</span><b>starkindustries.co.id</b></div>
 </div>
 </section>
 
-<section class="section">
-<h2>Featured projects</h2>
-<p class="sub">Work that shipped, not work that stayed in a slide deck.</p>
+<section class="section" id="arah">
+<h2>Arah perusahaan</h2>
+<p class="sub">Didirikan oleh Howard Stark pada 1940 sebagai bengkel riset kecil. Sekarang Stark Industries menjalankan laboratorium, pabrik, dan tim software di tiga kota.</p>
 <div class="grid">
-<div class="card" data-card="80"><h3>Arc Reactor</h3><p>Clean power with zero emissions.</p></div>
-<div class="card" data-card="40"><h3>Jarvis</h3><p>An assistant that runs the lab and the suit.</p></div>
-<div class="card" data-card="0"><h3>Stark Tower</h3><p>A building powered entirely by our own reactor.</p></div>
+<div class="card" data-card="0"><p class="num">Visi</p><h3>Energi bersih untuk semua</h3><p>Setiap gedung dan kota bisa jalan dengan energi yang bersih dan terjangkau.</p></div>
+<div class="card" data-card="40"><p class="num">Misi</p><h3>Bikin, uji, kirim</h3><p>Kami bikin prototipe, mengujinya di lapangan, lalu mengirimnya ke pelanggan. Bukan berhenti di presentasi.</p></div>
+<div class="card" data-card="80"><p class="num">Nilai inti</p><h3>Jujur dan bertanggung jawab</h3><p>Kalo produk kami gagal, kami yang benerin. Kalo data kami jelek, kami yang ngomong duluan.</p></div>
 </div>
 </section>
 
-<footer>Stark Industries. Parallax built with GSAP, ScrollTrigger, Motion, and Lenis.</footer>
+<section class="section" id="penawaran">
+<h2>Penawaran</h2>
+<p class="sub">Tiga lini utama. Setiap lini punya tim, target pasar, dan standar uji sendiri.</p>
+<div class="grid">
+<div class="card" data-card="0"><p class="num">01</p><h3>Energi bersih</h3><p>Sistem Arc Reactor untuk gedung, pabrik, dan kawasan industri.</p><ul><li>Nol emisi</li><li>Biaya listrik turun sampai 60 persen</li><li>Segmen: industri dan properti</li></ul></div>
+<div class="card" data-card="40"><p class="num">02</p><h3>Sistem pertahanan</h3><p>Perangkat keras dan software untuk perlindungan personel dan aset.</p><ul><li>Uji lapangan bersertifikat</li><li>Dukungan teknis 24 jam</li><li>Segmen: pemerintah dan keamanan</li></ul></div>
+<div class="card" data-card="80"><p class="num">03</p><h3>Riset terapan</h3><p>Laboratorium bersama untuk kampus dan perusahaan yang butuh prototipe cepat.</p><ul><li>Prototipe dalam 30 hari</li><li>Laporan uji terbuka</li><li>Segmen: kampus dan startup</li></ul></div>
+</div>
+</section>
+
+<section class="section" id="bukti">
+<h2>Bukti kredibilitas</h2>
+<p class="sub">Bukan janji. Ini proyek, klien, dan pengakuan yang bisa dicek.</p>
+<div class="grid">
+<div class="card" data-card="0"><h3>Portofolio proyek</h3><ul><li>Stark Tower, gedung nol emisi pertama</li><li>Arc Reactor Bekasi, 120 MW</li><li>Jarvis, sistem asisten laboratorium</li></ul></div>
+<div class="card" data-card="40"><h3>Klien dan mitra</h3><ul><li>Kementerian Energi</li><li>Pemerintah Kota Jakarta</li><li>Universitas Indonesia</li><li>Mitra industri di Bekasi dan Surabaya</li></ul></div>
+<div class="card" data-card="80"><h3>Sertifikasi dan penghargaan</h3><ul><li>ISO 9001, manajemen mutu</li><li>ISO 14001, manajemen lingkungan</li><li>Penghargaan Inovasi Energi Nasional</li></ul></div>
+</div>
+<div class="card" style="margin-top:14px">
+<p class="quote">"Tagihan listrik pabrik kami turun setengah dalam tiga bulan. Tim Stark datang sendiri pas ada masalah, bukan cuma kirim email."</p>
+<p style="margin-top:12px">Manajer Operasional, mitra industri di Bekasi</p>
+</div>
+</section>
+
+<section class="section" id="tim">
+<h2>Struktur dan tim</h2>
+<p class="sub">Tim inti yang menjalankan perusahaan setiap hari.</p>
+<div class="grid">
+<div class="card" data-card="0"><h3>Tony Stark</h3><p>Direktur Utama. Fokus pada riset, produk, dan arah teknologi.</p></div>
+<div class="card" data-card="40"><h3>Pepper Potts</h3><p>Direktur Operasional. Fokus pada bisnis, klien, dan keuangan.</p></div>
+<div class="card" data-card="80"><h3>James Rhodes</h3><p>Direktur Kemitraan. Fokus pada pemerintah dan pertahanan.</p></div>
+</div>
+</section>
+
+<footer id="kontak">
+<b style="color:#fff">PT Stark Industries Indonesia</b><br>
+Stark Tower, Jl. Teknologi No. 1, Jakarta<br>
+<a href="mailto:halo@starkindustries.co.id">halo@starkindustries.co.id</a> , +62 21 5550 1940
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script type="module">
 import { animate, hover } from "https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm";
-
 const lenis = new Lenis({ duration: 1.2, smoothWheel: true });
 lenis.on("scroll", ScrollTrigger.update);
 gsap.ticker.add((t) => lenis.raf(t * 1000));
 gsap.ticker.lagSmoothing(0);
 gsap.registerPlugin(ScrollTrigger);
 
-// Parallax hero, tiap layer beda kecepatan
 document.querySelectorAll("[data-speed]").forEach((el) => {
-  gsap.to(el, {
-    y: Number(el.dataset.speed),
-    ease: "none",
-    scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true }
-  });
+  gsap.to(el, { y: Number(el.dataset.speed), ease: "none",
+    scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true } });
 });
-
-// Teks gede geser menyamping pas scroll
-gsap.to("#bigText", {
-  xPercent: -35, ease: "none",
-  scrollTrigger: { trigger: "#bigText", start: "top bottom", end: "bottom top", scrub: true }
-});
-
-// Card naik beda beda, jadi efek bertingkat
+gsap.to("#bigText", { xPercent: -35, ease: "none",
+  scrollTrigger: { trigger: "#bigText", start: "top bottom", end: "bottom top", scrub: true } });
 document.querySelectorAll("[data-card]").forEach((el) => {
-  gsap.fromTo(el, { y: 60 + Number(el.dataset.card), opacity: 0 }, {
-    y: 0, opacity: 1, ease: "none",
-    scrollTrigger: { trigger: el, start: "top 95%", end: "top 60%", scrub: true }
-  });
+  gsap.fromTo(el, { y: 60 + Number(el.dataset.card), opacity: 0 },
+    { y: 0, opacity: 1, ease: "none",
+      scrollTrigger: { trigger: el, start: "top 95%", end: "top 60%", scrub: true } });
 });
-
 hover(".btn", (el) => {
   animate(el, { scale: 1.05 }, { duration: 0.25 });
   return () => animate(el, { scale: 1 }, { duration: 0.25 });
