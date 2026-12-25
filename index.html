@@ -188,5 +188,38 @@ document.querySelectorAll(".hover-zone").forEach((zone) => {
   zone.addEventListener("mouseleave", () => animate(dash, { opacity: 0, y: 12 }, { duration: 0.35 }));
 });
 </script>
+<style>
+.btn, nav a, footer a{
+  display:inline-block;
+  will-change:transform;
+  transform-origin:center;
+}
+</style>
+
+<style>
+@keyframes buttonGerak{
+  0%{transform:translateY(0) translateX(0) rotate(0deg) scale(1)}
+  25%{transform:translateY(-9px) translateX(4px) rotate(1.5deg) scale(1.03)}
+  50%{transform:translateY(0) translateX(0) rotate(0deg) scale(1)}
+  75%{transform:translateY(-9px) translateX(-4px) rotate(-1.5deg) scale(1.03)}
+  100%{transform:translateY(0) translateX(0) rotate(0deg) scale(1)}
+}
+
+.btn, nav a, footer a, button{
+  display:inline-block !important;
+  animation:buttonGerak 1.6s ease-in-out infinite !important;
+  will-change:transform;
+}
+
+/* Biar ritmenya ga barengan semua */
+.btn:nth-of-type(2), nav a:nth-of-type(2){animation-delay:.25s !important}
+.btn:nth-of-type(3), nav a:nth-of-type(3){animation-delay:.5s !important}
+footer .btn{animation-delay:.75s !important}
+
+/* Cursor masuk, geraknya lebih kenceng */
+.btn:hover, nav a:hover, footer a:hover, button:hover{
+  animation-duration:.45s !important;
+}
+</style>
 </body>
 </html>
