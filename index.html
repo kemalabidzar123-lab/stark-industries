@@ -1178,5 +1178,140 @@ buatHalamanArc();
   color:#0a4db3 !important;
 }
 </style>
+<style>
+/* TOMBOL HAMBURGER HP */
+.tombol-hamburger{
+  display:none;
+  width:44px; height:44px;
+  background:#0F1B2E; border:1px solid #38BDF8; border-radius:10px;
+  color:#fff; font-size:22px; cursor:pointer; flex-shrink:0;
+}
+/* DRAWER HP */
+.drawer-hp{
+  position:fixed; inset:0 0 0 auto; width:min(86vw, 340px);
+  background:#0B1220; z-index:9999; padding:20px;
+  transform:translateX(105%); transition:transform .35s ease;
+  overflow-y:auto; border-left:1px solid #1E3A5F;
+}
+.drawer-hp.tampil{ transform:none; }
+.drawer-hp .kepala{
+  display:flex; justify-content:space-between; align-items:center;
+  margin-bottom:18px;
+}
+.drawer-hp .tutup{
+  width:38px; height:38px; border-radius:10px;
+  background:#0F1B2E; border:1px solid #38BDF8; color:#fff;
+  font-size:18px; cursor:pointer;
+}
+.drawer-kat{ border-bottom:1px solid #1E3A5F; }
+.drawer-kat > button{
+  width:100%; background:none; border:none; color:#fff;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:14px 4px; font-size:15px; font-weight:700; cursor:pointer; text-align:left;
+}
+.drawer-sub{ display:none; padding:0 0 12px 12px; }
+.drawer-sub.tampil{ display:block; }
+.drawer-sub a{
+  display:block; color:#B6C3D4; text-decoration:none;
+  padding:9px 4px; font-size:14px; cursor:pointer;
+}
+.drawer-sub a:hover{ color:#38BDF8; }
+.overlay-hp{
+  position:fixed; inset:0; background:rgba(0,0,0,.6);
+  z-index:9998; display:none;
+}
+.overlay-hp.tampil{ display:block; }
+@media(max-width:900px){
+  .tombol-hamburger{ display:flex; align-items:center; justify-content:center; }
+  nav{ flex-wrap:nowrap !important; }
+  nav .brand{ font-size:17px !important; letter-spacing:4px !important; }
+}
+</style>
+
+<script>
+function pasangMenuHP(){
+  if (document.querySelector(".tombol-hamburger")) return;
+
+  const nav = document.querySelector("nav");
+  if (!nav) return;
+
+  const tombol = document.createElement("button");
+  tombol.className = "tombol-hamburger";
+  tombol.type = "button";
+  tombol.textContent = "☰";
+  tombol.setAttribute("aria-label", "Buka menu");
+  nav.appendChild(tombol);
+
+  const overlay = document.createElement("div");
+  overlay.className = "overlay-hp";
+  document.body.appendChild(overlay);
+
+  const drawer = document.createElement("div");
+  drawer.className = "drawer-hp";
+  drawer.innerHTML = `
+    <div class="kepala">
+      <div class="brand" style="font-size:17px">ST<span>A</span>RK</div>
+      <button class="tutup" type="button">✕</button>
+    </div>
+    ${Object.entries(dataMega).map(([nama, data]) => `
+      <div class="drawer-kat">
+        <button type="button">${nama} <span>›</span></button>
+        <div class="drawer-sub">
+          ${data.kolom.map(([judul, isi]) =>
+            isi.map((item) =>
+              `<a data-halaman="${petaHalaman[nama]}">${item}</a>`
+            ).join("")
+          ).join("")}
+        </div>
+      </div>`).join("")}
+    <a class="btn" style="display:block;text-align:center;margin-top:20px"
+       onclick="tutupDrawerHP(); buka('kontak')">Kontak</a>
+  `;
+  document.body.appendChild(drawer);
+
+  function bukaDrawerHP(){
+    drawer.classList.add("tampil");
+    overlay.classList.add("tampil");
+  }
+  function tutupDrawerHP(){
+    drawer.classList.remove("tampil");
+    overlay.classList.remove("tampil");
+  }
+  window.tutupDrawerHP = tutupDrawerHP;
+
+  tombol.addEventListener("click", bukaDrawerHP);
+  drawer.querySelector(".tutup").addEventListener("click", tutupDrawerHP);
+  overlay.addEventListener("click", tutupDrawerHP);
+
+  drawer.querySelectorAll(".drawer-kat > button").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const sub = btn.nextElementSibling;
+      const lagiBuka = sub.classList.contains("tampil");
+      drawer.querySelectorAll(".drawer-sub").forEach((s) => s.classList.remove("tampil"));
+      if (!lagiBuka) sub.classList.add("tampil");
+    });
+  });
+
+  drawer.querySelectorAll(".drawer-sub a").forEach((link) => {
+    link.addEventListener("click", () => {
+      const nama = link.textContent.trim();
+      tutupDrawerHP();
+      if (nama === "Jarvis") {
+        buatHalamanJarvis();
+        buka("jarvis");
+        setTimeout(ketikJarvis, 400);
+      } else if (nama === "Arc Reactor") {
+        buatHalamanArc();
+        buka("arc-reactor");
+        setTimeout(countingReaktor, 500);
+      } else {
+        buka(link.dataset.halaman);
+      }
+    });
+  });
+}
+pasangMenuHP();
+setTimeout(pasangMenuHP, 700);
+</script>
 </body>
 </html>
