@@ -1313,5 +1313,100 @@ function pasangMenuHP(){
 pasangMenuHP();
 setTimeout(pasangMenuHP, 700);
 </script>
+<script>
+let suaraJarvisAktif = false;
+
+// Bunyi hologram: nada naik pelan
+function bunyiHologram(){
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const nada = ctx.createOscillator();
+    const volume = ctx.createGain();
+    nada.type = "sine";
+    nada.frequency.setValueAtTime(220, ctx.currentTime);
+    nada.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.7);
+    volume.gain.setValueAtTime(0.0001, ctx.currentTime);
+    volume.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + 0.2);
+    volume.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.9);
+    nada.connect(volume).connect(ctx.destination);
+    nada.start();
+    nada.stop(ctx.currentTime + 0.95);
+  } catch(e) {}
+}
+
+// Jarvis ngomong
+function jarvisNgomong(teks){
+  if (!suaraJarvisAktif || !("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const suara = new SpeechSynthesisUtterance(teks);
+  suara.lang = "en-GB";
+  suara.rate = 0.95;
+  suara.pitch = 0.85;
+  const daftar = speechSynthesis.getVoices();
+  const pilihan = daftar.find((v) =>
+    /en-GB|British|Daniel|George|Arthur/i.test(v.lang + v.name)
+  ) || daftar.find((v) => v.lang.startsWith("en"));
+  if (pilihan) suara.voice = pilihan;
+  speechSynthesis.speak(suara);
+}
+
+// Tombol aktifin suara (browser wajib klik dulu baru boleh bunyi)
+function pasangTombolSuara(){
+  const wadah = document.querySelector("#jarvis .holo-tombol");
+  if (!wadah || document.getElementById("tombolSuaraJarvis")) return;
+
+  const tombol = document.createElement("button");
+  tombol.id = "tombolSuaraJarvis";
+  tombol.className = "btn";
+  tombol.type = "button";
+  tombol.textContent = "Aktifkan Suara Jarvis";
+  tombol.onclick = () => {
+    suaraJarvisAktif = !suaraJarvisAktif;
+    tombol.textContent = suaraJarvisAktif ? "Matikan Suara Jarvis" : "Aktifkan Suara Jarvis";
+    if (suaraJarvisAktif) {
+      bunyiHologram();
+      jarvisNgomong("Good evening, sir. Jarvis at your service. All systems are running normally.");
+      const status = document.getElementById("holoStatus");
+      if (status) status.textContent = "Jarvis: Suara aktif. Klik tombol perintah, saya akan menjawab dengan suara.";
+    } else {
+      speechSynthesis.cancel();
+    }
+  };
+  wadah.prepend(tombol);
+}
+pasangTombolSuara();
+setInterval(pasangTombolSuara, 800);
+
+// Sambungin ke tombol perintah Jarvis yang kemarin
+const perintahAsli = perintahJarvis;
+perintahJarvis = function(perintah){
+  perintahAsli(perintah);
+  bunyiHologram();
+  if (perintah === "status") {
+    jarvisNgomong("All systems are running normally, sir. No anomalies detected.");
+  }
+  if (perintah === "reaktor") {
+    jarvisNgomong("Arc Reactor is stable at ninety eight percent. Core temperature is safe, power output is on target.");
+  }
+  if (perintah === "lab") {
+    jarvisNgomong("Laboratory mode activated. Displaying the three dimensional reactor model now.");
+  }
+};
+
+// Bunyi hologram tiap masuk halaman Jarvis / Arc Reactor
+document.addEventListener("click", (e) => {
+  const target = e.target.closest("a, b");
+  if (!target) return;
+  const teks = target.textContent.trim();
+  if (teks === "Jarvis" || teks === "Arc Reactor") {
+    setTimeout(() => {
+      bunyiHologram();
+      if (teks === "Jarvis") {
+        jarvisNgomong("Welcome back, sir.");
+      }
+    }, 450);
+  }
+});
+</script>
 </body>
 </html>
