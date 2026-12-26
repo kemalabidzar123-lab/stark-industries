@@ -8,420 +8,1175 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Inter,Arial,sans-serif}
 body{background:#0B1220;color:#fff;overflow-x:hidden}
-.worldmap{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.09;background:url("https://upload.wikimedia.org/wikipedia/commons/8/80/World_map_-_low_resolution.svg") center/110% auto no-repeat;filter:invert(1)}
-nav,header,section,footer{position:relative;z-index:2}
 nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;position:fixed;top:0;left:0;right:0;background:#0B1220;z-index:20;border-bottom:1px solid #1E3A5F}
-.brand{font-family:Orbitron,sans-serif;font-weight:900;letter-spacing:6px;font-size:20px;white-space:nowrap}
+.brand{font-family:Orbitron,sans-serif;font-weight:900;letter-spacing:6px;font-size:20px;cursor:pointer}
 .brand span{color:#38BDF8}
-.links{display:flex;gap:8px;align-items:center}
-.links a,.btn{display:inline-block;text-decoration:none;font-weight:700;transition:background .35s ease,color .35s ease,border-color .35s ease}
-.links a{padding:8px 14px;border:1px solid #1E3A5F;border-radius:999px;background:#0F1B2E;color:#fff;font-size:13px;white-space:nowrap}
-.btn{background:#38BDF8;color:#04121F;padding:14px 22px;border-radius:10px;font-weight:800}
+.links{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.links a,.btn{display:inline-block;text-decoration:none;font-weight:700;transition:.3s;cursor:pointer}
+.links a{padding:8px 14px;border:1px solid #1E3A5F;border-radius:999px;background:#0F1B2E;color:#fff;font-size:13px}
+.links a:hover,.links a.aktif{background:#38BDF8;color:#04121F;border-color:#38BDF8;transform:translateY(-2px)}
+.btn{background:#38BDF8;color:#04121F;padding:14px 22px;border-radius:10px;font-weight:800;border:none}
 .btn.ghost{background:#0F1B2E;color:#fff;border:1px solid #38BDF8}
-@keyframes hoverPelan{0%{transform:translateY(0) scale(1.05)}50%{transform:translateY(-5px) scale(1.07)}100%{transform:translateY(0) scale(1.05)}}
-.links a:hover,.btn:hover{animation:hoverPelan 1.4s ease-in-out infinite;background:#38BDF8;color:#04121F;border-color:#38BDF8}
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 20px 60px;overflow:hidden}
-.layer{position:absolute;border-radius:50%;pointer-events:none}
-.ring1{width:340px;height:340px;border:2px dashed #38BDF8;right:-110px;top:90px;opacity:.8}
-.ring2{width:210px;height:210px;border:1px solid #38BDF8;right:-30px;top:160px;opacity:.5}
-.ring3{width:90px;height:90px;border:10px solid #38BDF8;left:-30px;bottom:100px}
-.hero h1{font-family:Orbitron,sans-serif;font-size:38px;line-height:1.15;max-width:760px;position:relative;z-index:2}
-.hero h1 span{color:#38BDF8}
-.hero p{margin-top:18px;color:#B6C3D4;line-height:1.7;max-width:560px;position:relative;z-index:2}
-.cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:2}
-.section{padding:80px 20px;max-width:1000px;margin:0 auto}
-.dash{display:inline-flex;gap:18px;background:#0F1B2E;border:1px solid #38BDF8;border-radius:12px;padding:10px 16px;margin-bottom:18px;opacity:0;transform:translateY(12px);transition:opacity .35s ease}
-.dash b{color:#38BDF8;font-family:Orbitron,sans-serif}
-.dash span{color:#94A3B8;font-size:12px;display:block}
-@keyframes badgePelan{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
-.hover-zone:hover .dash{opacity:1;animation:badgePelan 1.8s ease-in-out infinite}
-.section h2{font-size:32px;margin-bottom:12px}
-.sub{color:#B6C3D4;line-height:1.7;margin-bottom:26px;max-width:640px}
-.grid{display:grid;gap:14px}
-.card{background:#0F1B2E;border:1px solid #1E3A5F;border-radius:16px;padding:24px}
-.card h3{margin-bottom:8px}
-.card p,.card li{color:#B6C3D4;line-height:1.65;font-size:14px}
+.btn:hover{transform:translateY(-3px)}
+.halaman{display:none;padding:130px 20px 80px;max-width:1050px;margin:0 auto;min-height:100vh}
+.halaman.tampil{display:block;animation:muncul .45s ease}
+@keyframes muncul{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.label{color:#38BDF8;letter-spacing:4px;font-size:13px;font-weight:800;margin-bottom:14px}
+h1{font-family:Orbitron,sans-serif;font-size:42px;line-height:1.15;margin-bottom:18px}
+h1 span,h2 span{color:#38BDF8}
+h2{font-size:30px;margin:52px 0 14px}
+h3{font-size:19px;margin-bottom:8px}
+p{color:#B6C3D4;line-height:1.8;margin-bottom:18px}
+.sub{font-size:17px;max-width:700px}
+.grid{display:grid;gap:16px;margin:26px 0}
+.card{background:#0F1B2E;border:1px solid #1E3A5F;border-radius:16px;padding:26px;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:#38BDF8}
+.card p,.card li{color:#B6C3D4;line-height:1.7;font-size:15px}
 .card ul{padding-left:18px}
-.num{color:#38BDF8;font-weight:800;margin-bottom:14px}
-.row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #1E3A5F}
+.num{color:#38BDF8;font-family:Orbitron,sans-serif;font-weight:800;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;gap:18px;padding:15px 0;border-bottom:1px solid #1E3A5F}
 .row span{color:#94A3B8}.row b{text-align:right}
-.big{font-family:Orbitron,sans-serif;font-size:52px;font-weight:900;color:#162A44;white-space:nowrap}
-footer{padding:40px 20px;border-top:1px solid #1E3A5F;color:#94A3B8;text-align:center;line-height:1.8}
-@media(min-width:760px){.hero{padding:120px 40px}.hero h1{font-size:68px}.grid{grid-template-columns:repeat(3,1fr)}.big{font-size:104px}.ring1{width:560px;height:560px}}
-@media(max-width:900px){.links{display:none}.dash{opacity:1;transform:none;animation:none}}
+.stat{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:30px 0}
+.stat div{background:#0F1B2E;border:1px solid #38BDF8;border-radius:14px;padding:20px;text-align:center}
+.stat b{font-family:Orbitron,sans-serif;font-size:28px;color:#38BDF8;display:block}
+.stat span{color:#94A3B8;font-size:13px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+footer{background:#071426;border-top:1px solid #1E3A5F;padding:44px 20px;text-align:center;color:#94A3B8;line-height:1.9}
+input,textarea,select{width:100%;padding:14px;margin:8px 0 16px;border-radius:10px;border:1px solid #1E3A5F;background:#0F1B2E;color:#fff;font-size:15px}
+label{font-weight:700;font-size:14px}
+@media(min-width:800px){
+  h1{font-size:64px}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .grid.duo{grid-template-columns:repeat(2,1fr)}
+  .stat{grid-template-columns:repeat(4,1fr)}
+  .halaman{padding:150px 32px 90px}
+}
+@media(max-width:900px){.links{display:none}}
 </style>
 </head>
 <body>
-<div class="worldmap" id="worldmap"></div>
+
 <nav>
-<div class="brand">ST<span>A</span>RK</div>
-<div class="links"><a href="#identitas">Identitas</a><a href="#arah">Arah</a><a href="#penawaran">Penawaran</a><a href="#bukti">Bukti</a><a href="#tim">Tim</a></div>
-<a class="btn" href="#kontak" style="padding:10px 16px">Kontak</a>
+  <div class="brand" onclick="buka('beranda')">ST<span>A</span>RK</div>
+  <div class="links">
+    <a data-menu="beranda" onclick="buka('beranda')">Beranda</a>
+    <a data-menu="identitas" onclick="buka('identitas')">Identitas</a>
+    <a data-menu="arah" onclick="buka('arah')">Arah</a>
+    <a data-menu="penawaran" onclick="buka('penawaran')">Penawaran</a>
+    <a data-menu="bukti" onclick="buka('bukti')">Bukti</a>
+    <a data-menu="tim" onclick="buka('tim')">Tim</a>
+  </div>
+  <a class="btn" style="padding:10px 16px" onclick="buka('kontak')">Kontak</a>
 </nav>
 
-<header class="hero" id="hero">
-<div class="layer ring1 spin" data-speed="-120"></div>
-<div class="layer ring2 spin-rev" data-speed="80"></div>
-<div class="layer ring3 pulse" data-speed="-60"></div>
-<h1 data-speed="40">Teknologi yang <span>beneran bekerja.</span></h1>
-<p data-speed="70">Stark Industries adalah perusahaan teknologi yang fokus pada energi bersih, sistem pertahanan, dan riset terapan sejak 1940.</p>
-<div class="cta" data-speed="90"><a class="btn" href="#identitas">Lihat profil perusahaan</a><a class="btn ghost" href="#penawaran">Lihat penawaran</a></div>
-</header>
+<!-- BERANDA -->
+<main class="halaman" id="beranda">
+  <p class="label">STARK INDUSTRIES</p>
+  <h1>Teknologi yang <span>beneran bekerja.</span></h1>
+  <p class="sub">Perusahaan teknologi yang fokus pada energi bersih, sistem pertahanan, dan riset terapan sejak 1940. Kami bikin, kami uji di lapangan, lalu kami kirim ke pelanggan.</p>
+  <div class="cta">
+    <a class="btn" onclick="buka('identitas')">Lihat profil perusahaan</a>
+    <a class="btn ghost" onclick="buka('penawaran')">Lihat penawaran</a>
+  </div>
 
-<div class="section"><p class="big" id="bigText">STARK INDUSTRIES STARK</p></div>
+  <div class="stat">
+    <div><b>1940</b><span>Tahun berdiri</span></div>
+    <div><b>3 Kota</b><span>Kantor dan pabrik</span></div>
+    <div><b>120 MW</b><span>Kapasitas Arc Reactor</span></div>
+    <div><b>24 Jam</b><span>Dukungan teknis</span></div>
+  </div>
 
-<section class="section hover-zone" id="identitas">
-<div class="dash"><div><b>1940</b><span>Tahun berdiri</span></div><div><b>3 Kota</b><span>Kantor dan pabrik</span></div><div><b>24 Jam</b><span>Dukungan teknis</span></div></div>
-<h2>Identitas dan kontak</h2><p class="sub">Data resmi perusahaan. Semua kontak aktif di jam kerja.</p>
-<div class="card">
-<div class="row"><span>Nama resmi</span><b>PT Stark Industries Indonesia</b></div>
-<div class="row"><span>Tahun berdiri</span><b>1940</b></div>
-<div class="row"><span>Alamat kantor</span><b>Stark Tower, Jl. Teknologi No. 1, Jakarta</b></div>
-<div class="row"><span>Alamat pabrik</span><b>Kawasan Industri Stark, Bekasi</b></div>
-<div class="row"><span>Email</span><b>halo@starkindustries.co.id</b></div>
-<div class="row"><span>Telepon</span><b>+62 21 5550 1940</b></div>
-<div class="row"><span>Situs web</span><b>starkindustries.co.id</b></div>
-</div>
-</section>
+  <h2>Kenapa <span>Stark?</span></h2>
+  <p>Banyak perusahaan teknologi berhenti di presentasi. Kami berhenti di hasil yang bisa diukur: tagihan listrik turun, sistem jalan tanpa putus, dan laporan uji yang bisa dicek siapa aja. Kalo produk kami gagal, kami yang datang dan benerin.</p>
+  <div class="grid">
+    <div class="card"><p class="num">01</p><h3>Energi bersih</h3><p>Sistem Arc Reactor nol emisi buat industri dan properti.</p></div>
+    <div class="card"><p class="num">02</p><h3>Sistem pertahanan</h3><p>Uji lapangan bersertifikat dengan dukungan teknis 24 jam.</p></div>
+    <div class="card"><p class="num">03</p><h3>Riset terapan</h3><p>Prototipe jadi dalam 30 hari, laporan uji terbuka.</p></div>
+  </div>
 
-<section class="section hover-zone" id="arah">
-<div class="dash"><div><b>Visi</b><span>Energi bersih</span></div><div><b>Misi</b><span>Bikin, uji, kirim</span></div><div><b>Nilai</b><span>Jujur</span></div></div>
-<h2>Arah perusahaan</h2><p class="sub">Didirikan oleh Howard Stark pada 1940 sebagai bengkel riset kecil. Sekarang menjalankan laboratorium, pabrik, dan tim software di tiga kota.</p>
-<div class="grid">
-<div class="card" data-card="0"><p class="num">Visi</p><h3>Energi bersih untuk semua</h3><p>Setiap gedung dan kota bisa jalan dengan energi bersih dan terjangkau.</p></div>
-<div class="card" data-card="40"><p class="num">Misi</p><h3>Bikin, uji, kirim</h3><p>Kami bikin prototipe, mengujinya di lapangan, lalu mengirimnya ke pelanggan.</p></div>
-<div class="card" data-card="80"><p class="num">Nilai inti</p><h3>Jujur dan bertanggung jawab</h3><p>Kalo produk kami gagal, kami yang benerin.</p></div>
-</div>
-</section>
+  <h2>Dari bengkel kecil jadi <span>ekosistem teknologi</span></h2>
+  <p>Didirikan Howard Stark pada 1940 sebagai bengkel riset kecil, Stark Industries sekarang menjalankan laboratorium, pabrik, dan tim software di tiga kota. Setiap lini bisnis punya tim sendiri, tapi standar mutunya sama: jujur soal data, bertanggung jawab soal hasil.</p>
+  <p>Jelajahi halaman Identitas buat data resmi perusahaan, Arah buat visi misi kami, Penawaran buat detail produk, Bukti buat portofolio dan sertifikasi, dan Tim buat kenalan sama orang-orang di baliknya.</p>
+  <div class="cta"><a class="btn" onclick="buka('kontak')">Hubungi kami</a></div>
+</main>
 
-<section class="section hover-zone" id="penawaran">
-<div class="dash"><div><b>3 Lini</b><span>Produk utama</span></div><div><b>60%</b><span>Hemat listrik</span></div><div><b>30 Hari</b><span>Prototipe jadi</span></div></div>
-<h2>Penawaran</h2><p class="sub">Tiga lini utama, masing masing punya tim dan segmen pasar sendiri.</p>
-<div class="grid">
-<div class="card" data-card="0"><p class="num">01</p><h3>Energi bersih</h3><ul><li>Sistem Arc Reactor</li><li>Nol emisi</li><li>Segmen: industri dan properti</li></ul></div>
-<div class="card" data-card="40"><p class="num">02</p><h3>Sistem pertahanan</h3><ul><li>Uji lapangan bersertifikat</li><li>Dukungan 24 jam</li><li>Segmen: pemerintah</li></ul></div>
-<div class="card" data-card="80"><p class="num">03</p><h3>Riset terapan</h3><ul><li>Prototipe 30 hari</li><li>Laporan uji terbuka</li><li>Segmen: kampus dan startup</li></ul></div>
-</div>
-</section>
+<!-- IDENTITAS -->
+<main class="halaman" id="identitas">
+  <p class="label">IDENTITAS</p>
+  <h1>Identitas dan <span>kontak resmi</span></h1>
+  <p class="sub">Data resmi perusahaan. Semua kontak aktif di jam kerja, Senin sampai Jumat pukul 08.00 sampai 17.00 WIB.</p>
 
-<section class="section hover-zone" id="bukti">
-<div class="dash"><div><b>ISO 9001</b><span>Mutu</span></div><div><b>ISO 14001</b><span>Lingkungan</span></div><div><b>120 MW</b><span>Arc Reactor</span></div></div>
-<h2>Bukti kredibilitas</h2><p class="sub">Proyek, klien, dan pengakuan yang bisa dicek.</p>
-<div class="grid">
-<div class="card" data-card="0"><h3>Portofolio</h3><ul><li>Stark Tower nol emisi</li><li>Arc Reactor Bekasi 120 MW</li><li>Jarvis, asisten laboratorium</li></ul></div>
-<div class="card" data-card="40"><h3>Klien dan mitra</h3><ul><li>Kementerian Energi</li><li>Pemerintah Kota Jakarta</li><li>Universitas Indonesia</li></ul></div>
-<div class="card" data-card="80"><h3>Sertifikasi</h3><ul><li>ISO 9001</li><li>ISO 14001</li><li>Penghargaan Inovasi Energi</li></ul></div>
-</div>
-<div class="card" style="margin-top:14px"><p>"Tagihan listrik pabrik kami turun setengah dalam tiga bulan. Tim Stark datang sendiri pas ada masalah."</p><p style="margin-top:10px">Manajer Operasional, mitra industri di Bekasi</p></div>
-</section>
+  <div class="card">
+    <div class="row"><span>Nama resmi</span><b>PT Stark Industries Indonesia</b></div>
+    <div class="row"><span>Tahun berdiri</span><b>1940</b></div>
+    <div class="row"><span>Pendiri</span><b>Howard Stark</b></div>
+    <div class="row"><span>Bidang usaha</span><b>Energi bersih, pertahanan, riset terapan</b></div>
+    <div class="row"><span>Alamat kantor</span><b>Stark Tower, Jl. Teknologi No. 1, Jakarta</b></div>
+    <div class="row"><span>Alamat pabrik</span><b>Kawasan Industri Stark, Bekasi</b></div>
+    <div class="row"><span>Laboratorium</span><b>Stark Research Center, Bandung</b></div>
+    <div class="row"><span>Email umum</span><b>halo@starkindustries.co.id</b></div>
+    <div class="row"><span>Email dukungan</span><b>support@starkindustries.co.id</b></div>
+    <div class="row"><span>Telepon</span><b>+62 21 555 0140</b></div>
+    <div class="row"><span>Situs web</span><b>starkindustries.co.id</b></div>
+  </div>
 
-<section class="section" id="tim">
-<h2>Struktur dan tim</h2><p class="sub">Tim inti yang menjalankan perusahaan setiap hari.</p>
-<div class="grid">
-<div class="card" data-card="0"><h3>Tony Stark</h3><p>Direktur Utama, riset dan produk.</p></div>
-<div class="card" data-card="40"><h3>Pepper Potts</h3><p>Direktur Operasional, bisnis dan keuangan.</p></div>
-<div class="card" data-card="80"><h3>James Rhodes</h3><p>Direktur Kemitraan, pemerintah dan pertahanan.</p></div>
-</div>
-</section>
+  <h2>Sejarah <span>singkat</span></h2>
+  <div class="grid duo">
+    <div class="card"><p class="num">1940</p><h3>Bengkel riset</h3><p>Howard Stark mendirikan bengkel riset kecil yang melayani kebutuhan mesin dan elektronik.</p></div>
+    <div class="card"><p class="num">1970</p><h3>Ekspansi pabrik</h3><p>Pabrik pertama dibuka, produksi pindah dari skala bengkel ke skala industri.</p></div>
+    <div class="card"><p class="num">2008</p><h3>Era energi bersih</h3><p>Fokus perusahaan digeser ke energi bersih lewat pengembangan Arc Reactor.</p></div>
+    <div class="card"><p class="num">Sekarang</p><h3>Tiga kota, satu standar</h3><p>Kantor di Jakarta, pabrik di Bekasi, laboratorium di Bandung.</p></div>
+  </div>
 
-<footer id="kontak">
-<div class="brand" style="margin-bottom:10px">ST<span>A</span>RK</div>
-PT Stark Industries Indonesia, Jakarta<br>halo@starkindustries.co.id , +62 21 5550 1940<br><br>
-<a class="btn" href="mailto:halo@starkindustries.co.id">Kirim email</a>
+  <h2>Legalitas dan <span>perizinan</span></h2>
+  <p>Stark Industries beroperasi dengan izin usaha industri, sertifikasi mutu ISO 9001, dan sertifikasi lingkungan ISO 14001. Dokumen legalitas lengkap tersedia buat mitra dan investor yang sedang dalam proses due diligence, tinggal minta lewat halaman Kontak.</p>
+</main>
+
+<!-- ARAH -->
+<main class="halaman" id="arah">
+  <p class="label">ARAH PERUSAHAAN</p>
+  <h1>Visi, misi, dan <span>nilai kami</span></h1>
+  <p class="sub">Arah ini yang nentuin produk apa yang kami bikin, klien mana yang kami layani, dan keputusan apa yang kami tolak.</p>
+
+  <div class="grid">
+    <div class="card"><p class="num">VISI</p><h3>Energi bersih untuk semua</h3><p>Setiap gedung dan kota bisa jalan dengan energi bersih dan terjangkau, tanpa harus nunggu teknologi jadi murah dulu.</p></div>
+    <div class="card"><p class="num">MISI</p><h3>Bikin, uji, kirim</h3><p>Kami bikin prototipe, mengujinya di lapangan, lalu mengirimnya ke pelanggan dengan laporan hasil yang terbuka.</p></div>
+    <div class="card"><p class="num">NILAI</p><h3>Jujur dan bertanggung jawab</h3><p>Kalo produk kami gagal, kami yang benerin. Data jelek tetap kami laporkan apa adanya.</p></div>
+  </div>
+
+  <h2>Nilai inti <span>sehari-hari</span></h2>
+  <div class="grid duo">
+    <div class="card"><h3>Jujur soal data</h3><p>Angka hasil uji tidak dipoles. Kalo efisiensinya 58 persen, kami tulis 58 persen, bukan dibulatkan jadi 60.</p></div>
+    <div class="card"><h3>Turun ke lapangan</h3><p>Insinyur yang merancang produk ikut datang pas pemasangan dan pas ada masalah.</p></div>
+    <div class="card"><h3>Cepat tapi terukur</h3><p>Prototipe 30 hari bukan berarti asal jadi. Setiap tahap ada titik ukurnya.</p></div>
+    <div class="card"><h3>Pelanggan jangka panjang</h3><p>Kami lebih milih kontrak perawatan 5 tahun daripada jualan sekali lalu hilang.</p></div>
+  </div>
+
+  <h2>Target <span>5 tahun ke depan</span></h2>
+  <p>Mengoperasikan Arc Reactor di 10 kawasan industri, menurunkan emisi pelanggan kami setara 500 ribu ton CO2 per tahun, dan membuka program riset bersama 20 kampus di Indonesia. Target ini kami laporkan progresnya tiap tahun di halaman Bukti.</p>
+</main>
+
+<!-- PENAWARAN -->
+<main class="halaman" id="penawaran">
+  <p class="label">PENAWARAN</p>
+  <h1>Tiga lini <span>produk utama</span></h1>
+  <p class="sub">Masing-masing punya tim, segmen pasar, dan skema harga sendiri. Semua termasuk pemasangan dan pelatihan operator.</p>
+
+  <div class="grid">
+    <div class="card"><p class="num">01</p><h3>Energi bersih</h3><ul><li>Sistem Arc Reactor</li><li>Nol emisi</li><li>Hemat listrik sampai 60%</li><li>Segmen: industri dan properti</li></ul></div>
+    <div class="card"><p class="num">02</p><h3>Sistem pertahanan</h3><ul><li>Uji lapangan bersertifikat</li><li>Dukungan teknis 24 jam</li><li>Pelatihan operator</li><li>Segmen: pemerintah</li></ul></div>
+    <div class="card"><p class="num">03</p><h3>Riset terapan</h3><ul><li>Prototipe 30 hari</li><li>Laporan uji terbuka</li><li>Pendampingan insinyur</li><li>Segmen: kampus dan startup</li></ul></div>
+  </div>
+
+  <h2>Cara kerja <span>sama kami</span></h2>
+  <div class="grid duo">
+    <div class="card"><p class="num">TAHAP 1</p><h3>Survei dan audit</h3><p>Tim kami datang, mengukur kebutuhan energi atau sistem lo yang sekarang. Gratis buat kawasan industri.</p></div>
+    <div class="card"><p class="num">TAHAP 2</p><h3>Proposal teknis</h3><p>Spesifikasi, estimasi penghematan, jadwal pemasangan, dan harga. Semua tertulis, tidak ada biaya siluman.</p></div>
+    <div class="card"><p class="num">TAHAP 3</p><h3>Pemasangan</h3><p>Dikerjakan insinyur Stark sendiri, bukan subkontraktor, biar standar mutunya kejaga.</p></div>
+    <div class="card"><p class="num">TAHAP 4</p><h3>Perawatan</h3><p>Monitoring jarak jauh, kunjungan berkala, dan dukungan darurat 24 jam.</p></div>
+  </div>
+
+  <h2>Skema <span>harga</span></h2>
+  <p>Beli putus, sewa jangka panjang, atau bagi hasil penghematan. Skema bagi hasil cocok buat pabrik yang mau hemat listrik tanpa keluar modal di depan: kami yang pasang, lo bayar dari selisih tagihan yang turun.</p>
+  <div class="cta"><a class="btn" onclick="buka('kontak')">Minta penawaran harga</a></div>
+</main>
+
+<!-- BUKTI -->
+<main class="halaman" id="bukti">
+  <p class="label">BUKTI KREDIBILITAS</p>
+  <h1>Proyek, klien, dan <span>pengakuan</span></h1>
+  <p class="sub">Semua yang tertulis di halaman ini bisa dicek. Nama proyek, kapasitas, dan sertifikasinya kami buka.</p>
+
+  <div class="stat">
+    <div><b>ISO 9001</b><span>Manajemen mutu</span></div>
+    <div><b>ISO 14001</b><span>Manajemen lingkungan</span></div>
+    <div><b>120 MW</b><span>Arc Reactor Bekasi</span></div>
+    <div><b>60%</b><span>Rata-rata hemat listrik klien</span></div>
+  </div>
+
+  <h2>Portofolio <span>proyek</span></h2>
+  <div class="grid">
+    <div class="card"><h3>Stark Tower nol emisi</h3><p>Gedung kantor pusat kami jalan penuh dengan Arc Reactor sejak 2012.</p></div>
+    <div class="card"><h3>Arc Reactor Bekasi 120 MW</h3><p>Proyek energi bersih terbesar kami, melayani satu kawasan industri penuh.</p></div>
+    <div class="card"><h3>Jarvis</h3><p>Asisten laboratorium berbasis AI buat mempercepat riset dan pengujian material.</p></div>
+  </div>
+
+  <h2>Klien dan <span>mitra</span></h2>
+  <div class="grid">
+    <div class="card"><h3>Pemerintah</h3><ul><li>Kementerian Energi</li><li>Pemerintah Kota Jakarta</li></ul></div>
+    <div class="card"><h3>Industri</h3><ul><li>Kawasan industri Bekasi</li><li>Mitra manufaktur di Jawa Barat</li></ul></div>
+    <div class="card"><h3>Kampus</h3><ul><li>Universitas Indonesia</li><li>Program riset bersama</li></ul></div>
+  </div>
+
+  <h2>Kata <span>mereka</span></h2>
+  <div class="card">
+    <p>"Tagihan listrik pabrik kami turun setengah dalam tiga bulan. Tim Stark datang sendiri pas ada masalah, tidak dilempar ke vendor lain."</p>
+    <p><b>Manajer Operasional, mitra industri di Bekasi</b></p>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <p>"Laporan ujinya paling terbuka yang pernah kami terima dari vendor teknologi. Angka jeleknya pun ditulis."</p>
+    <p><b>Kepala Lab, mitra kampus di Jakarta</b></p>
+  </div>
+</main>
+
+<!-- TIM -->
+<main class="halaman" id="tim">
+  <p class="label">STRUKTUR DAN TIM</p>
+  <h1>Orang-orang di <span>balik Stark</span></h1>
+  <p class="sub">Tim inti yang menjalankan perusahaan setiap hari, dari riset sampai kemitraan pemerintah.</p>
+
+  <div class="grid">
+    <div class="card"><p class="num">DIREKTUR UTAMA</p><h3>Tony Stark</h3><p>Riset dan produk. Memimpin pengembangan Arc Reactor dan Jarvis, masih turun sendiri ke laboratorium.</p></div>
+    <div class="card"><p class="num">DIREKTUR OPERASIONAL</p><h3>Pepper Potts</h3><p>Bisnis dan keuangan. Mengurus operasional tiga kota, kontrak klien, dan tata kelola perusahaan.</p></div>
+    <div class="card"><p class="num">DIREKTUR KEMITRAAN</p><h3>James Rhodes</h3><p>Pemerintah dan pertahanan. Jembatan Stark dengan instansi pemerintah dan mitra strategis.</p></div>
+  </div>
+
+  <h2>Divisi <span>kami</span></h2>
+  <div class="grid duo">
+    <div class="card"><h3>Riset dan Pengembangan</h3><p>Laboratorium Bandung. Fokus material, energi, dan kecerdasan buatan terapan.</p></div>
+    <div class="card"><h3>Produksi</h3><p>Pabrik Bekasi. Perakitan, pengujian mutu, dan pengiriman ke seluruh Indonesia.</p></div>
+    <div class="card"><h3>Teknik Lapangan</h3><p>Tim pemasangan dan perawatan yang siaga 24 jam buat klien industri dan pemerintah.</p></div>
+    <div class="card"><h3>Bisnis dan Kemitraan</h3><p>Kantor Jakarta. Penjualan, kemitraan kampus, dan hubungan investor.</p></div>
+  </div>
+
+  <h2>Gabung <span>tim kami</span></h2>
+  <p>Kami selalu nyari insinyur, teknisi lapangan, dan peneliti yang berani jujur soal data. Kirim CV dan ceritakan proyek paling gagal yang pernah lo kerjakan, dan apa yang lo pelajari dari situ, ke halo@starkindustries.co.id.</p>
+  <div class="cta"><a class="btn" onclick="buka('kontak')">Kirim lamaran</a></div>
+</main>
+
+<!-- KONTAK -->
+<main class="halaman" id="kontak">
+  <p class="label">KONTAK</p>
+  <h1>Hubungi <span>kami</span></h1>
+  <p class="sub">Minta penawaran harga, jadwalkan survei gratis, atau tanya soal kemitraan. Dibalas maksimal 1 hari kerja.</p>
+
+  <div class="grid duo">
+    <div class="card">
+      <h3>Kantor pusat</h3>
+      <p>Stark Tower, Jl. Teknologi No. 1, Jakarta<br>
+      Email: halo@starkindustries.co.id<br>
+      Dukungan: support@starkindustries.co.id<br>
+      Telepon: +62 21 555 0140<br>
+      Jam kerja: Senin-Jumat, 08.00-17.00 WIB</p>
+    </div>
+    <div class="card">
+      <h3>Pabrik dan laboratorium</h3>
+      <p>Pabrik: Kawasan Industri Stark, Bekasi<br>
+      Laboratorium: Stark Research Center, Bandung<br>
+      Kunjungan pabrik buat mitra bisa dijadwalkan lewat email.</p>
+    </div>
+  </div>
+
+  <h2>Kirim <span>pesan</span></h2>
+  <form onsubmit="kirimPesan(event)">
+    <label>Nama</label>
+    <input required placeholder="Nama lo">
+    <label>Perusahaan / instansi</label>
+    <input placeholder="Nama perusahaan">
+    <label>Email</label>
+    <input type="email" required placeholder="email@perusahaan.com">
+    <label>Keperluan</label>
+    <select>
+      <option>Minta penawaran harga</option>
+      <option>Survei gratis</option>
+      <option>Kemitraan</option>
+      <option>Karier</option>
+      <option>Lainnya</option>
+    </select>
+    <label>Pesan</label>
+    <textarea rows="5" required placeholder="Ceritakan kebutuhan lo"></textarea>
+    <button class="btn" type="submit">Kirim pesan</button>
+    <p id="pesanTerkirim" style="margin-top:16px;color:#38BDF8"></p>
+  </form>
+</main>
+
+<footer>
+  <div class="brand" style="margin-bottom:10px">ST<span>A</span>RK</div>
+  PT Stark Industries Indonesia, Jakarta<br>
+  halo@starkindustries.co.id<br>
+  © 2026 Stark Industries, Profil Perusahaan
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-<script type="module">
-import { animate, hover } from "https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm";
-const lenis = new Lenis({ duration: 1.2, smoothWheel: true });
-lenis.on("scroll", ScrollTrigger.update);
-gsap.ticker.add((t) => lenis.raf(t * 1000));
-gsap.ticker.lagSmoothing(0);
-gsap.registerPlugin(ScrollTrigger);
-gsap.to(".spin", { rotation: 360, duration: 40, repeat: -1, ease: "none" });
-gsap.to(".spin-rev", { rotation: -360, duration: 28, repeat: -1, ease: "none" });
-gsap.to(".pulse", { scale: 1.18, duration: 1.6, yoyo: true, repeat: -1, ease: "sine.inOut" });
-gsap.to("#worldmap", { y: 120, ease: "none", scrollTrigger: { start: 0, end: "max", scrub: true } });
-document.querySelectorAll("[data-speed]").forEach((el) => {
-  gsap.to(el, { y: Number(el.dataset.speed), ease: "none", scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true } });
-});
-gsap.to("#bigText", { xPercent: -35, ease: "none", scrollTrigger: { trigger: "#bigText", start: "top bottom", end: "bottom top", scrub: true } });
-document.querySelectorAll("[data-card]").forEach((el) => {
-  gsap.fromTo(el, { y: 60 + Number(el.dataset.card), opacity: 0 }, { y: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: el, start: "top 95%", end: "top 60%", scrub: true } });
-});
-hover(".card", (el) => {
-  animate(el, { y: -6 }, { duration: 0.3 });
-  return () => animate(el, { y: 0 }, { duration: 0.3 });
-});
+<script>
+function buka(id){
+  document.querySelectorAll(".halaman").forEach((h) => h.classList.remove("tampil"));
+  document.getElementById(id).classList.add("tampil");
+  document.querySelectorAll("[data-menu]").forEach((m) =>
+    m.classList.toggle("aktif", m.dataset.menu === id));
+  history.replaceState(null, "", "#" + id);
+  window.scrollTo({ top: 0 });
+}
+function kirimPesan(e){
+  e.preventDefault();
+  document.getElementById("pesanTerkirim").textContent =
+    "Pesan terkirim. Kami balas maksimal 1 hari kerja.";
+  e.target.reset();
+}
+const awal = location.hash.replace("#", "");
+buka(document.getElementById(awal) ? awal : "beranda");
 </script>
-</body>
 <style>
-.sidebar{
-  position:fixed;right:20px;top:96px;width:300px;z-index:15;
-  background:#0A1B30;border:1px solid #1E3A5F;border-radius:20px;padding:24px 22px;
+/* FADE IN BERTAHAP TIAP MASUK HALAMAN */
+.halaman.tampil > *{
+  opacity:0;
+  animation:fadeNaik .7s ease forwards;
 }
-.sidebar h3{font-size:18px;letter-spacing:2px;padding-bottom:14px;border-bottom:2px solid #38BDF8;margin-bottom:6px}
-.side-item{
-  display:flex;gap:16px;align-items:flex-start;padding:16px 8px;
-  border-bottom:1px solid #1E3A5F;color:#fff;text-decoration:none;border-radius:12px;
-  transition:background .3s ease,transform .3s ease;
+@keyframes fadeNaik{
+  from{ opacity:0; transform:translateY(26px); }
+  to{ opacity:1; transform:none; }
 }
-.side-item:last-child{border-bottom:none}
-.side-item .no{
-  font-family:Orbitron,sans-serif;font-size:42px;line-height:1;font-weight:800;
-  color:transparent;-webkit-text-stroke:1px #5A7A99;min-width:34px;
-  transition:color .3s ease,-webkit-text-stroke .3s ease;
+
+/* KEY TOPICS */
+.key-topics{ margin-top:64px; }
+.key-topics h3{ font-size:20px; margin-bottom:16px; }
+.topics{ display:flex; gap:10px; flex-wrap:wrap; }
+.topic{
+  padding:9px 16px; border:1px solid #1E3A5F; border-radius:999px;
+  background:#0F1B2E; color:#B6C3D4; text-decoration:none; font-size:14px;
+  cursor:pointer; transition:.3s;
 }
-.side-item p{font-size:14px;line-height:1.55;font-weight:600}
-.side-item small{color:#94A3B8;font-weight:400;display:block;margin-top:4px}
-.side-item:hover{background:#0F2A47;transform:translateX(-6px)}
-.side-item:hover .no{color:#38BDF8;-webkit-text-stroke:1px #38BDF8}
-.side-item.aktif{background:#38BDF8;color:#04121F}
-.side-item.aktif small{color:#16405E}
-.side-item.aktif .no{color:#04121F;-webkit-text-stroke:1px #04121F}
-@keyframes klikMantul{
-  0%{transform:scale(1)}40%{transform:scale(.96)}70%{transform:scale(1.03)}100%{transform:scale(1)}
+.topic:hover{
+  background:#38BDF8; color:#04121F; border-color:#38BDF8;
+  transform:translateY(-3px);
 }
-.side-item.klik{animation:klikMantul .45s ease}
-@media(max-width:1240px){.sidebar{display:none}}
+
+/* ARTIKEL TERKAIT */
+.artikel-terkait{ margin-top:52px; }
+.artikel-terkait > h3{ font-size:26px; margin-bottom:20px; }
+.artikel-grid{ display:grid; gap:16px; }
+.artikel{
+  background:#0F1B2E; border:1px solid #1E3A5F; border-radius:18px;
+  overflow:hidden; color:#fff; transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.artikel .gambar{ overflow:hidden; height:180px; }
+.artikel img{
+  width:100%; height:100%; object-fit:cover; display:block;
+  transition:transform .6s ease;
+}
+.artikel .isi{ padding:20px; }
+.artikel h4{ font-size:17px; line-height:1.5; }
+.artikel small{ color:#94A3B8; display:block; margin:10px 0 16px; }
+.artikel .btn-baca{
+  display:inline-block; padding:9px 18px; border-radius:999px;
+  border:1px solid #38BDF8; color:#38BDF8; font-weight:700; font-size:14px;
+  cursor:pointer; transition:.3s;
+}
+.artikel:hover{
+  transform:translateY(-10px);
+  border-color:#38BDF8;
+  box-shadow:0 18px 36px rgba(56,189,248,.18);
+}
+.artikel:hover img{ transform:scale(1.12) rotate(1deg); }
+.artikel:hover .btn-baca{ background:#38BDF8; color:#04121F; transform:translateX(4px); }
+@media(min-width:760px){ .artikel-grid{ grid-template-columns:repeat(3,1fr); } }
 </style>
 
-<aside class="sidebar" id="sidebar">
-<h3>TERPOPULER</h3>
-<a class="side-item" href="#penawaran"><span class="no">1</span><p>3 Cara Stark Menurunkan Tagihan Listrik Pabrik sampai 60 Persen<small>Penawaran, energi bersih</small></p></a>
-<a class="side-item" href="#bukti"><span class="no">2</span><p>Arc Reactor Bekasi 120 MW, Proyek Terbesar Kami Tahun Ini<small>Bukti kredibilitas</small></p></a>
-<a class="side-item" href="#identitas"><span class="no">3</span><p>Profil Resmi Stark Industries, Berdiri Sejak 1940<small>Identitas dan kontak</small></p></a>
-<a class="side-item" href="#arah"><span class="no">4</span><p>Visi, Misi, dan Nilai yang Kami Pegang Setiap Hari<small>Arah perusahaan</small></p></a>
-<a class="side-item" href="#tim"><span class="no">5</span><p>Kenalan sama Tim Inti di Balik Stark Industries<small>Struktur dan tim</small></p></a>
-</aside>
-
 <script>
-  
-document.querySelectorAll(".side-item").forEach((item) => {
-  item.addEventListener("click", () => {
-    document.querySelectorAll(".side-item").forEach((i) => i.classList.remove("aktif"));
-    item.classList.add("aktif");
-    item.classList.remove("klik");
-    void item.offsetWidth;
-    item.classList.add("klik");
-    const target = document.querySelector(item.getAttribute("href"));
-    if (target) target.scrollIntoView({ behavior: "smooth" });
+// ===== DATA KEY TOPICS + ARTIKEL PER HALAMAN =====
+const dataBawah = {
+  beranda: {
+    topics: ["#energi bersih", "#arc reactor", "#teknologi indonesia", "#profil perusahaan"],
+    artikel: [
+      ["Stark Industries Umumkan Target 10 Kawasan Industri Nol Emisi", "Berita perusahaan, 5 menit baca", "https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&q=80", "penawaran"],
+      ["Dari Bengkel Kecil 1940 Jadi Ekosistem Teknologi Tiga Kota", "Sejarah perusahaan, 6 menit baca", "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80", "identitas"],
+      ["Jarvis, Asisten Lab AI yang Mempercepat Riset Stark", "Teknologi, 4 menit baca", "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80", "bukti"]
+    ]
+  },
+  identitas: {
+    topics: ["#company profile", "#sejarah stark", "#legalitas perusahaan", "#kantor jakarta"],
+    artikel: [
+      ["Profil Resmi Stark Industries, Berdiri Sejak 1940", "Identitas, 5 menit baca", "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80", "identitas"],
+      ["Stark Tower, Gedung Kantor Nol Emisi Sejak 2012", "Properti, 4 menit baca", "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80", "bukti"],
+      ["Tiga Kota, Satu Standar: Jakarta, Bekasi, Bandung", "Operasional, 5 menit baca", "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&q=80", "tim"]
+    ]
+  },
+  arah: {
+    topics: ["#visi misi", "#nilai perusahaan", "#energi untuk semua", "#target 5 tahun"],
+    artikel: [
+      ["Visi Energi Bersih untuk Semua, Apa Artinya Buat Industri?", "Arah perusahaan, 5 menit baca", "https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=800&q=80", "arah"],
+      ["Bikin, Uji, Kirim: Cara Kerja yang Kami Pegang", "Budaya kerja, 4 menit baca", "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80", "tim"],
+      ["Target 500 Ribu Ton CO2, Progres Tahun Ini", "Laporan tahunan, 6 menit baca", "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800&q=80", "bukti"]
+    ]
+  },
+  penawaran: {
+    topics: ["#arc reactor", "#hemat listrik", "#prototipe 30 hari", "#sistem pertahanan"],
+    artikel: [
+      ["3 Cara Stark Menurunkan Tagihan Listrik Pabrik sampai 60 Persen", "Penawaran, 5 menit baca", "https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&q=80", "penawaran"],
+      ["Skema Bagi Hasil Penghematan, Hemat Tanpa Modal di Depan", "Skema harga, 4 menit baca", "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80", "kontak"],
+      ["Prototipe 30 Hari Buat Kampus dan Startup", "Riset terapan, 5 menit baca", "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800&q=80", "penawaran"]
+    ]
+  },
+  bukti: {
+    topics: ["#kredibilitas perusahaan", "#iso 9001", "#portofolio proyek", "#investor"],
+    artikel: [
+      ["Arc Reactor Bekasi 120 MW, Proyek Terbesar Kami Tahun Ini", "Portofolio, 6 menit baca", "https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=800&q=80", "bukti"],
+      ["Apa Itu Kredibilitas Perusahaan, Mengapa Penting bagi Investor?", "Investor, 4 menit baca", "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&q=80", "bukti"],
+      ["Sertifikasi ISO 9001 dan 14001, Apa Bedanya?", "Sertifikasi, 4 menit baca", "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80", "identitas"]
+    ]
+  },
+  tim: {
+    topics: ["#tim stark", "#karier", "#direksi", "#budaya kerja"],
+    artikel: [
+      ["Kenalan sama Tim Inti di Balik Stark Industries", "Struktur dan tim, 5 menit baca", "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80", "tim"],
+      ["Networking Bisnis untuk Pengusaha: Teknik dan Kesalahan", "Karier, 6 menit baca", "https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=800&q=80", "tim"],
+      ["Kami Nyari Insinyur yang Berani Jujur soal Data", "Lowongan, 3 menit baca", "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80", "kontak"]
+    ]
+  },
+  kontak: {
+    topics: ["#hubungi kami", "#minta penawaran", "#survei gratis", "#kemitraan"],
+    artikel: [
+      ["Survei Audit Energi Gratis Buat Kawasan Industri", "Penawaran, 4 menit baca", "https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&q=80", "penawaran"],
+      ["Kunjungan Pabrik Bekasi Buat Mitra, Begini Caranya", "Kemitraan, 3 menit baca", "https://images.unsplash.com/photo-1565043666747-69f6646db940?w=800&q=80", "identitas"],
+      ["Dukungan Teknis 24 Jam, Siapa yang Jaga?", "Layanan, 4 menit baca", "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800&q=80", "tim"]
+    ]
+  }
+};
+
+// ===== PASANG KEY TOPICS + ARTIKEL DI AKHIR TIAP HALAMAN =====
+Object.entries(dataBawah).forEach(([id, data]) => {
+  const halaman = document.getElementById(id);
+  if (!halaman || halaman.querySelector(".key-topics")) return;
+
+  const bawah = document.createElement("div");
+  bawah.innerHTML = `
+    <div class="key-topics">
+      <h3>Key Topics</h3>
+      <div class="topics">
+        ${data.topics.map((t) => `<a class="topic" onclick="buka('${id}')">${t}</a>`).join("")}
+      </div>
+    </div>
+    <div class="artikel-terkait">
+      <h3>Artikel Terkait</h3>
+      <div class="artikel-grid">
+        ${data.artikel.map(([judul, info, gambar, tujuan]) => `
+          <div class="artikel">
+            <div class="gambar"><img src="${gambar}" alt="${judul}"></div>
+            <div class="isi">
+              <h4>${judul}</h4>
+              <small>${info}</small>
+              <a class="btn-baca" onclick="buka('${tujuan}')">Baca selengkapnya</a>
+            </div>
+          </div>`).join("")}
+      </div>
+    </div>
+  `;
+  halaman.appendChild(bawah);
+});
+
+// ===== COUNTING ANGKA STATISTIK DARI 0 =====
+function countingAngka(halaman){
+  halaman.querySelectorAll(".stat b").forEach((el) => {
+    const teksAsli = el.dataset.asli || el.textContent.trim();
+    el.dataset.asli = teksAsli;
+
+    const cocok = teksAsli.match(/^([\d.]+)(.*)$/);
+    if (!cocok) return; // ISO 9001 dll dilewati
+
+    const target = parseInt(cocok[1].replace(/\./g, ""), 10);
+    const akhiran = cocok[2]; // " Kota", " MW", " Jam"
+    const durasi = 1600;
+    const mulai = performance.now();
+
+    function langkah(sekarang){
+      const progres = Math.min((sekarang - mulai) / durasi, 1);
+      const melambat = 1 - Math.pow(1 - progres, 3);
+      el.textContent = Math.round(target * melambat) + akhiran;
+      if (progres < 1) requestAnimationFrame(langkah);
+    }
+    requestAnimationFrame(langkah);
   });
-}); 
+}
+
+// ===== FADE IN BERTAHAP + COUNTING TIAP MASUK HALAMAN =====
+const bukaAsli = buka;
+buka = function(id){
+  bukaAsli(id);
+  const halaman = document.getElementById(id);
+
+  [...halaman.children].forEach((anak, i) => {
+    anak.style.animation = "none";
+    void anak.offsetWidth;
+    anak.style.animation = "";
+    anak.style.animationDelay = Math.min(i * 0.09, 0.9) + "s";
+  });
+
+  setTimeout(() => countingAngka(halaman), 250);
+};
+
+// Jalanin sekali buat halaman yang lagi kebuka
+buka(document.querySelector(".halaman.tampil")?.id || "beranda");
 </script>
 <style>
-@media(min-width:1241px){
-  .hero,.section,footer{margin-right:340px !important}
-  .section{max-width:860px;margin-left:auto}
-  .sidebar{width:300px;right:20px;max-height:calc(100vh - 116px);overflow-y:auto}
+.footer-baru{
+  background:#071426; border-top:1px solid #1E3A5F;
+  position:relative; z-index:2; margin-top:20px;
 }
-</style>
-<style>
-.bawah{padding:70px 20px;max-width:1000px;margin:0 auto;position:relative;z-index:2}
-@media(min-width:1241px){.bawah{margin-right:340px;max-width:860px;margin-left:auto}}
-.bawah h3{font-size:20px;margin-bottom:16px}
-.topics{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
-.topic{padding:9px 16px;border:1px solid #1E3A5F;border-radius:999px;background:#0F1B2E;color:#B6C3D4;text-decoration:none;font-size:14px;transition:background .3s ease,color .3s ease}
-.topic:hover{background:#38BDF8;color:#04121F;animation:hoverPelan 1.4s ease-in-out infinite}
-.share{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:24px 0;border-top:1px solid #1E3A5F;border-bottom:1px solid #1E3A5F;margin-bottom:44px}
-.share p{color:#B6C3D4}
-.share-icons{display:flex;gap:10px}
-.share-icons a{width:40px;height:40px;border-radius:50%;background:#13263F;display:flex;align-items:center;justify-content:center;transition:background .3s ease}
-.share-icons img{width:17px;height:17px;filter:invert(1);pointer-events:none}
-.share-icons a:hover{background:#38BDF8;animation:hoverPelan 1.4s ease-in-out infinite}
-.share-icons a:hover img{filter:invert(0)}
-.artikel-grid{display:grid;gap:16px}
-.artikel{background:#0F1B2E;border:1px solid #1E3A5F;border-radius:18px;overflow:hidden;text-decoration:none;color:#fff;transition:transform .35s ease,border-color .35s ease}
-.artikel img{width:100%;height:180px;object-fit:cover;display:block}
-.artikel div{padding:20px}
-.artikel h4{font-size:17px;line-height:1.5}
-.artikel small{color:#94A3B8;display:block;margin-top:10px}
-.artikel:hover{transform:translateY(-8px);border-color:#38BDF8}
-@keyframes klikMantul2{0%{transform:scale(1)}40%{transform:scale(.97)}100%{transform:scale(1)}}
-.artikel.klik,.topic.klik{animation:klikMantul2 .45s ease}
-@media(min-width:760px){.artikel-grid{grid-template-columns:repeat(3,1fr)}}
+.footer-grid{
+  display:grid; gap:40px; padding:64px 28px 48px;
+  max-width:1280px; margin:0 auto;
+}
+.footer-grid h4{
+  color:#38BDF8; letter-spacing:3px; font-size:15px;
+  padding-bottom:14px; border-bottom:1px solid #1E3A5F; margin-bottom:18px;
+}
+.footer-grid a{
+  display:block; color:#C7D6E4; text-decoration:none;
+  padding:7px 0; font-size:15px; cursor:pointer;
+  transition:color .3s ease,transform .3s ease;
+}
+.footer-grid a:hover{ color:#38BDF8; transform:translateX(6px); }
+.footer-desc{ color:#C7D6E4; line-height:1.75; margin:18px 0 22px; max-width:300px; }
+.footer-sosmed{ display:flex; gap:16px; }
+.footer-sosmed a{ padding:0; }
+.footer-sosmed img{ width:20px; height:20px; filter:invert(1); opacity:.85; transition:.3s; }
+.footer-sosmed a:hover{ transform:translateY(-3px); }
+.footer-sosmed a:hover img{ opacity:1; }
+.kontak-item{
+  padding:12px 0; border-bottom:1px solid #13263F;
+  color:#C7D6E4; line-height:1.65; font-size:15px;
+}
+.kontak-item b{ color:#fff; font-weight:600; }
+.kontak-item span{ color:#94A3B8; display:block; font-size:13px; }
+.footer-bawah{
+  border-top:1px solid #13263F; padding:20px 28px;
+  display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  max-width:1280px; margin:0 auto; color:#7A8A9A; font-size:13px;
+}
+.footer-bawah a{ color:#7A8A9A; text-decoration:none; cursor:pointer; }
+.footer-bawah a:hover{ color:#38BDF8; }
+@media(min-width:900px){
+  .footer-grid{ grid-template-columns:1.3fr 1fr 1fr 1.3fr; }
+}
 </style>
 
 <script>
-const bawah = document.createElement("section");
-bawah.className = "bawah";
-bawah.innerHTML = `
-<h3>Key Topics</h3>
-<div class="topics">
-<a class="topic" href="#identitas">#company profile</a>
-<a class="topic" href="#bukti">#investor</a>
-<a class="topic" href="#bukti">#kredibilitas perusahaan</a>
-<a class="topic" href="#penawaran">#pitch deck</a>
-<a class="topic" href="#arah">#profil bisnis</a>
-</div>
+function pasangFooterBaru(){
+  if (document.querySelector(".footer-baru")) return;
 
-<div class="share">
-<p>Profil ini bermanfaat? Bagikan kepada rekan bisnis Anda.</p>
-<div class="share-icons">
-<a href="https://facebook.com" target="_blank" title="Facebook"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/facebook.svg"></a>
-<a href="https://x.com" target="_blank" title="X"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/x.svg"></a>
-<a href="https://linkedin.com" target="_blank" title="LinkedIn"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/linkedin.svg"></a>
-<a href="https://wa.me" target="_blank" title="WhatsApp"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/whatsapp.svg"></a>
-<a href="https://tiktok.com" target="_blank" title="TikTok"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/tiktok.svg"></a>
-</div>
-</div>
+  const footerBaru = document.createElement("div");
+  footerBaru.className = "footer-baru";
+  footerBaru.innerHTML = `
+  <div class="footer-grid">
+    <div>
+      <div class="brand" style="font-size:28px" onclick="buka('beranda')">ST<span>A</span>RK</div>
+      <p class="footer-desc">Membangun ekosistem teknologi bersih untuk perusahaan Indonesia lewat kolaborasi strategis.</p>
+      <div class="footer-sosmed">
+        <a href="https://instagram.com" target="_blank" title="Instagram"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/instagram.svg"></a>
+        <a href="https://facebook.com" target="_blank" title="Facebook"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/facebook.svg"></a>
+        <a href="https://youtube.com" target="_blank" title="YouTube"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/youtube.svg"></a>
+        <a href="https://linkedin.com" target="_blank" title="LinkedIn"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/linkedin.svg"></a>
+        <a href="https://tiktok.com" target="_blank" title="TikTok"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/tiktok.svg"></a>
+      </div>
+    </div>
 
-<h3 style="font-size:26px">Artikel Terkait</h3>
-<div class="artikel-grid">
-<a class="artikel" href="#penawaran">
-<img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&q=80" alt="Energi bersih">
-<div><h4>Energi Bersih untuk Pabrik: Mulai dari Mana Dulu?</h4><small>Penawaran, 5 menit baca</small></div>
-</a>
-<a class="artikel" href="#bukti">
-<img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80" alt="Teknologi global">
-<div><h4>Apa Itu Kredibilitas Perusahaan, Mengapa Penting bagi Investor?</h4><small>Bukti kredibilitas, 4 menit baca</small></div>
-</a>
-<a class="artikel" href="#tim">
-<img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80" alt="Tim bisnis">
-<div><h4>Networking Bisnis untuk Pengusaha: Teknik dan Kesalahan yang Harus Dihindari</h4><small>Struktur dan tim, 6 menit baca</small></div>
-</a>
-</div>
-`;
-document.querySelector("footer").before(bawah);
+    <div>
+      <h4>NAVIGASI</h4>
+      <a onclick="buka('bukti')">Berita</a>
+      <a onclick="buka('penawaran')">Agenda</a>
+      <a onclick="buka('identitas')">Direktori</a>
+      <a onclick="buka('bukti')">Galeri Acara</a>
+      <a onclick="buka('tim')">Keanggotaan</a>
+    </div>
 
-document.querySelectorAll(".artikel,.topic").forEach((el) => {
-  el.addEventListener("click", () => {
-    el.classList.remove("klik");
-    void el.offsetWidth;
-    el.classList.add("klik");
-  });
+    <div>
+      <h4>INFORMASI</h4>
+      <a onclick="buka('arah')">Tentang Kami</a>
+      <a onclick="buka('kontak')">Kebijakan Privasi</a>
+      <a onclick="buka('kontak')">Syarat dan Ketentuan</a>
+      <a onclick="buka('kontak')">Hubungi Kami</a>
+      <a onclick="buka('penawaran')">Pertanyaan Umum</a>
+    </div>
+
+    <div>
+      <h4>BUSINESS CONTACT</h4>
+      <div class="kontak-item"><b>PT Stark Industries Indonesia</b></div>
+      <div class="kontak-item">Stark Tower, Jl. Teknologi No. 1, Jakarta, DKI Jakarta</div>
+      <div class="kontak-item">Phone : +62 21 555 0140</div>
+      <div class="kontak-item"><span>General Inquiry :</span><b>halo@starkindustries.co.id</b></div>
+      <div class="kontak-item"><span>Support :</span><b>support@starkindustries.co.id</b></div>
+    </div>
+  </div>
+
+  <div class="footer-bawah">
+    <span>© 2026 Stark Industries, Profil Perusahaan</span>
+    <span>
+      <a onclick="buka('kontak')">Kebijakan Privasi</a> &nbsp;|&nbsp;
+      <a onclick="buka('kontak')">Syarat dan Ketentuan</a>
+    </span>
+  </div>
+  `;
+
+  const footerLama = document.querySelector("footer");
+  if (footerLama) footerLama.replaceWith(footerBaru);
+  else document.body.appendChild(footerBaru);
+}
+pasangFooterBaru();
+</script>
+<style>
+/* NAV MEGA MENU */
+nav{ overflow:visible !important; }
+.nav-mega{ display:flex; gap:4px; align-items:center; flex-wrap:wrap; }
+.mega-item{ position:static; }
+.mega-btn{
+  padding:8px 13px; border:1px solid #1E3A5F; border-radius:999px;
+  background:#0F1B2E; color:#fff; font-size:13px; font-weight:700;
+  cursor:pointer; white-space:nowrap; transition:.3s;
+}
+.mega-btn:hover, .mega-btn.aktif{ background:#38BDF8; color:#04121F; border-color:#38BDF8; }
+.mega-panel{
+  position:fixed; left:0; right:0; top:66px; z-index:19;
+  background:#fff; color:#111; padding:40px 28px 34px;
+  box-shadow:0 28px 50px rgba(0,0,0,.45);
+  opacity:0; visibility:hidden; transform:translateY(-14px);
+  transition:opacity .35s ease, transform .35s ease, visibility .35s;
+}
+.mega-panel.tampil{ opacity:1; visibility:visible; transform:none; }
+.mega-panel-inner{ max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 300px; gap:44px; }
+.mega-panel h3{ font-size:28px; margin:0 0 6px; color:#111; }
+.mega-panel h3 a{ color:#111; text-decoration:none; }
+.mega-panel h3 a:hover{ color:#0a4db3; }
+.mega-panel .garis{ width:48px; height:3px; background:#38BDF8; margin:12px 0 24px; }
+.mega-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+.mega-kolom h4{ font-size:15px; color:#111; margin:0 0 12px; }
+.mega-kolom a{
+  display:block; color:#555; text-decoration:none; font-size:15px;
+  padding:7px 0; cursor:pointer; transition:.25s;
+}
+.mega-kolom a::after{ content:" ›"; color:#38BDF8; font-weight:800; }
+.mega-kolom a:hover{ color:#0a4db3; transform:translateX(6px); }
+.mega-kartu{ border-radius:14px; overflow:hidden; background:#0F1B2E; color:#fff; }
+.mega-kartu img{ width:100%; height:190px; object-fit:cover; display:block; }
+.mega-kartu div{ padding:18px; }
+.mega-kartu p{ color:#C7D6E4; font-size:14px; line-height:1.6; margin:0 0 12px; }
+.mega-kartu b{ color:#38BDF8; cursor:pointer; }
+@media(max-width:900px){ .nav-mega{ display:none; } .mega-panel{ display:none; } }
+</style>
+
+<script>
+const dataMega = {
+  "Produk & Layanan": {
+    kolom: [
+      ["Energi Bersih", ["Arc Reactor", "Hemat listrik", "Nol emisi"]],
+      ["Sistem Pertahanan", ["Uji lapangan", "Dukungan 24 jam", "Pelatihan operator"]],
+      ["Riset Terapan", ["Prototipe 30 hari", "Laporan terbuka", "Kampus dan startup"]]
+    ],
+    kartu: ["Arc Reactor Bekasi 120 MW", "https://images.unsplash.com/photo-1509391366360-2e959784a276?w=900&q=80", "Proyek energi bersih terbesar kami, melayani satu kawasan industri penuh.", "penawaran"]
+  },
+  "Filosofi & Visi": {
+    kolom: [
+      ["Pesan dari Direktur Utama", ["Visi perusahaan", "Misi perusahaan", "Nilai inti"]],
+      ["Filosofi Stark", ["Jujur soal data", "Turun ke lapangan", "Cepat tapi terukur"]],
+      ["Janji Kami", ["Kepada pelanggan", "Kepada mitra", "Kepada masyarakat"]]
+    ],
+    kartu: ["Energi bersih untuk semua", "https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=900&q=80", "Setiap gedung dan kota bisa jalan dengan energi bersih dan terjangkau.", "arah"]
+  },
+  "Tentang Kami": {
+    kolom: [
+      ["Profil Perusahaan", ["Identitas resmi", "Sejarah singkat", "Legalitas"]],
+      ["Direksi dan Pejabat", ["Direktur Utama", "Direktur Operasional", "Direktur Kemitraan"]],
+      ["Lokasi dan Pengalaman", ["Jakarta", "Bekasi", "Bandung"]]
+    ],
+    kartu: ["Sejak 1940, tiga kota, satu standar", "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900&q=80", "Dari bengkel riset kecil jadi ekosistem teknologi tiga kota.", "identitas"]
+  },
+  "Teknologi & Desain": {
+    kolom: [
+      ["Nilai Unik Kami", ["Teknologi Arc Reactor", "Jarvis", "Efisiensi energi"]],
+      ["Riset dan Pengembangan", ["Laboratorium Bandung", "Uji material", "AI terapan"]],
+      ["Desain", ["Desain sistem", "Desain produk", "Desain pengalaman"]]
+    ],
+    kartu: ["Jarvis, asisten laboratorium AI", "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900&q=80", "Mempercepat riset dan pengujian material di laboratorium kami.", "penawaran"]
+  },
+  "Cerita": {
+    kolom: [
+      ["Budaya", ["Cara kerja kami", "Tim lapangan", "Kejujuran data"]],
+      ["Lingkungan", ["Nol emisi", "Target CO2", "Kawasan hijau"]],
+      ["Nilai Baru", ["Nilai untuk pelanggan", "Nilai untuk kampus", "Nilai untuk masyarakat"]]
+    ],
+    kartu: ["Kata mitra kami di Bekasi", "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=900&q=80", "Tagihan listrik turun setengah dalam tiga bulan, tim Stark datang sendiri.", "bukti"]
+  },
+  "Keberlanjutan": {
+    kolom: [
+      ["Lingkungan", ["Emisi", "Efisiensi energi", "Limbah"]],
+      ["Sosial", ["Kampus", "Masyarakat sekitar", "Keselamatan kerja"]],
+      ["Tata Kelola", ["Transparansi", "Kepatuhan", "Laporan tahunan"]]
+    ],
+    kartu: ["Target 500 ribu ton CO2 per tahun", "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=900&q=80", "Progres target keberlanjutan kami dilaporkan tiap tahun.", "arah"]
+  },
+  "Hubungan Investor": {
+    kolom: [
+      ["Laporan", ["Laporan tahunan", "Laporan keuangan", "Kinerja"]],
+      ["Kredibilitas", ["Sertifikasi ISO", "Portofolio", "Penghargaan"]],
+      ["Hubungi IR", ["Presentasi investor", "Jadwal pertemuan", "Email IR"]]
+    ],
+    kartu: ["Kredibilitas yang bisa dicek", "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900&q=80", "ISO 9001, ISO 14001, dan portofolio proyek yang terbuka.", "bukti"]
+  },
+  "Rekrutmen": {
+    kolom: [
+      ["Karier", ["Lowongan", "Magang", "Program riset"]],
+      ["Budaya Kerja", ["Turun ke lapangan", "Jujur soal data", "Belajar terus"]],
+      ["Gabung Kami", ["Kirim CV", "Kirim lamaran", "Hubungi HR"]]
+    ],
+    kartu: ["Kami nyari insinyur yang jujur soal data", "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=900&q=80", "Ceritakan proyek paling gagal lo dan apa yang lo pelajari.", "tim"]
+  }
+};
+
+const petaHalaman = {
+  "Produk & Layanan": "penawaran",
+  "Filosofi & Visi": "arah",
+  "Tentang Kami": "identitas",
+  "Teknologi & Desain": "penawaran",
+  "Cerita": "bukti",
+  "Keberlanjutan": "arah",
+  "Hubungan Investor": "bukti",
+  "Rekrutmen": "tim"
+};
+
+// Ganti link nav lama jadi mega menu
+const linksLama = document.querySelector("nav .links");
+if (linksLama && !linksLama.classList.contains("nav-mega")) {
+  linksLama.classList.add("nav-mega");
+  linksLama.innerHTML = Object.keys(dataMega).map((nama) =>
+    `<a class="mega-btn" data-mega="${nama}">${nama}</a>`
+  ).join("");
+}
+
+// Bikin panelnya
+let panel = document.querySelector(".mega-panel");
+if (!panel) {
+  panel = document.createElement("div");
+  panel.className = "mega-panel";
+  document.body.appendChild(panel);
+}
+
+let timerTutup;
+function bukaPanel(nama){
+  const data = dataMega[nama];
+  if (!data) return;
+  clearTimeout(timerTutup);
+  panel.innerHTML = `
+    <div class="mega-panel-inner">
+      <div>
+        <h3><a onclick="tutupPanel(); buka('${petaHalaman[nama]}')">${nama} ›</a></h3>
+        <div class="garis"></div>
+        <div class="mega-grid">
+          ${data.kolom.map(([judul, isi]) => `
+            <div class="mega-kolom">
+              <h4>${judul}</h4>
+              ${isi.map((item) => `<a onclick="tutupPanel(); buka('${petaHalaman[nama]}')">${item}</a>`).join("")}
+            </div>`).join("")}
+        </div>
+      </div>
+      <div class="mega-kartu">
+        <img src="${data.kartu[1]}" alt="${data.kartu[0]}">
+        <div>
+          <p><b>${data.kartu[0]}</b></p>
+          <p>${data.kartu[2]}</p>
+          <b onclick="tutupPanel(); buka('${data.kartu[3]}')">Lihat selengkapnya ›</b>
+        </div>
+      </div>
+    </div>
+  `;
+  panel.classList.add("tampil");
+  document.querySelectorAll(".mega-btn").forEach((b) =>
+    b.classList.toggle("aktif", b.dataset.mega === nama));
+}
+function tutupPanel(){
+  timerTutup = setTimeout(() => {
+    panel.classList.remove("tampil");
+    document.querySelectorAll(".mega-btn").forEach((b) => b.classList.remove("aktif"));
+  }, 120);
+}
+document.querySelectorAll(".mega-btn").forEach((btn) => {
+  btn.addEventListener("mouseenter", () => bukaPanel(btn.dataset.mega));
+  btn.addEventListener("click", () => bukaPanel(btn.dataset.mega));
+});
+panel.addEventListener("mouseenter", () => clearTimeout(timerTutup));
+panel.addEventListener("mouseleave", tutupPanel);
+document.querySelector("nav").addEventListener("mouseleave", tutupPanel);
+</script>
+<style>
+nav{
+  flex-wrap:nowrap !important;
+  justify-content:flex-start !important;
+  gap:22px !important;
+  padding:14px 20px !important;
+}
+nav .brand{
+  font-size:18px !important;
+  letter-spacing:5px !important;
+  white-space:nowrap;
+}
+.nav-mega{
+  flex-wrap:nowrap !important;
+  gap:6px !important;
+  flex:1;
+}
+.mega-btn{
+  padding:8px 12px !important;
+  font-size:13px !important;
+  white-space:nowrap !important;
+}
+.mega-panel{
+  top:62px !important;
+}
+@media(max-width:1250px){
+  .mega-btn{ padding:7px 9px !important; font-size:12.5px !important; }
+  nav{ gap:14px !important; }
+}
+</style>
+
+<script>
+// Hapus tombol Kontak di header
+document.querySelectorAll("nav .btn").forEach((btn) => {
+  if (btn.textContent.trim() === "Kontak") btn.remove();
 });
 </script>
 <style>
-.footer-baru{background:#071426;border-top:1px solid #1E3A5F;position:relative;z-index:2;margin-top:20px}
-.footer-grid{display:grid;gap:36px;padding:64px 24px 44px;max-width:1240px;margin:0 auto}
-.footer-grid h4{color:#38BDF8;letter-spacing:3px;font-size:15px;padding-bottom:14px;border-bottom:1px solid #1E3A5F;margin-bottom:18px}
-.footer-grid a{display:block;color:#C7D6E4;text-decoration:none;padding:7px 0;font-size:15px;transition:color .3s ease,transform .3s ease}
-.footer-grid a:hover{color:#38BDF8;transform:translateX(6px)}
-.footer-desc{color:#C7D6E4;line-height:1.75;margin:18px 0 22px;max-width:300px}
-.footer-sosmed{display:flex;gap:16px}
-.footer-sosmed a{padding:0}
-.footer-sosmed img{width:20px;height:20px;filter:invert(1);opacity:.85}
-.footer-sosmed a:hover img{opacity:1}
-.kontak-item{padding:12px 0;border-bottom:1px solid #13263F;color:#C7D6E4;line-height:1.65;font-size:15px}
-.kontak-item b{color:#fff;font-weight:600}
-.kontak-item span{color:#94A3B8;display:block;font-size:13px}
-.footer-bawah{border-top:1px solid #13263F;padding:20px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1240px;margin:0 auto;color:#7A8A9A;font-size:13px}
-.footer-bawah a{color:#7A8A9A;text-decoration:none}
-.footer-bawah a:hover{color:#38BDF8}
-@media(min-width:900px){.footer-grid{grid-template-columns:1.3fr 1fr 1fr 1.3fr}}
-@media(min-width:1241px){.footer-baru{margin-right:0}}
+/* HOLOGRAM JARVIS */
+.hologram-wrap{
+  display:flex; flex-direction:column; align-items:center;
+  padding:44px 20px 30px; margin:30px 0;
+  background:radial-gradient(circle at 50% 40%, rgba(56,189,248,.18), transparent 65%);
+  border:1px solid rgba(56,189,248,.35); border-radius:22px;
+  overflow:hidden;
+}
+.hologram{
+  width:240px; height:240px; position:relative;
+  display:flex; align-items:center; justify-content:center;
+}
+.holo-ring{
+  position:absolute; border-radius:50%; border:2px dashed #38BDF8;
+}
+.holo-ring.r1{ inset:0; animation:putar 14s linear infinite; opacity:.9; }
+.holo-ring.r2{ inset:28px; border-style:solid; border-color:transparent #38BDF8 transparent #38BDF8; animation:putarBalik 8s linear infinite; }
+.holo-ring.r3{ inset:58px; border-style:dotted; animation:putar 20s linear infinite; opacity:.7; }
+.holo-inti{
+  width:92px; height:92px; border-radius:50%;
+  background:radial-gradient(circle, #fff 0%, #38BDF8 45%, #0a4db3 100%);
+  box-shadow:0 0 40px #38BDF8, 0 0 90px #38BDF8;
+  animation:denyut 2.2s ease-in-out infinite;
+}
+.holo-scan{
+  position:absolute; left:0; right:0; height:2px;
+  background:linear-gradient(90deg, transparent, #7df9ff, transparent);
+  box-shadow:0 0 18px #7df9ff; animation:scan 3.2s ease-in-out infinite;
+}
+@keyframes putar{ to{ transform:rotate(360deg); } }
+@keyframes putarBalik{ to{ transform:rotate(-360deg); } }
+@keyframes denyut{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.12); } }
+@keyframes scan{ 0%{ top:0; } 50%{ top:100%; } 100%{ top:0; } }
+.holo-teks{
+  margin-top:24px; font-family:Orbitron,sans-serif; letter-spacing:3px;
+  color:#7df9ff; font-size:15px; text-align:center; min-height:22px;
+}
+.holo-bar{ display:flex; gap:6px; align-items:flex-end; height:34px; margin-top:16px; }
+.holo-bar span{
+  width:6px; background:#38BDF8; border-radius:4px;
+  animation:barGerak 1s ease-in-out infinite;
+}
+.holo-bar span:nth-child(2){ animation-delay:.15s }
+.holo-bar span:nth-child(3){ animation-delay:.3s }
+.holo-bar span:nth-child(4){ animation-delay:.45s }
+.holo-bar span:nth-child(5){ animation-delay:.6s }
+@keyframes barGerak{ 0%,100%{ height:8px; } 50%{ height:34px; } }
+.holo-tombol{ display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:22px; }
+.holo-status{ color:#94A3B8; font-size:14px; margin-top:14px; text-align:center; }
 </style>
 
 <script>
-const footerBaru = document.createElement("div");
-footerBaru.className = "footer-baru";
-footerBaru.innerHTML = `
-<div class="footer-grid">
-<div>
-<div class="brand" style="font-size:28px">ST<span>A</span>RK</div>
-<p class="footer-desc">Membangun ekosistem teknologi bersih untuk perusahaan Indonesia lewat kolaborasi strategis.</p>
-<div class="footer-sosmed">
-<a href="https://instagram.com" target="_blank" title="Instagram"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/instagram.svg"></a>
-<a href="https://facebook.com" target="_blank" title="Facebook"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/facebook.svg"></a>
-<a href="https://youtube.com" target="_blank" title="YouTube"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/youtube.svg"></a>
-<a href="https://linkedin.com" target="_blank" title="LinkedIn"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/linkedin.svg"></a>
-<a href="https://tiktok.com" target="_blank" title="TikTok"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v11/icons/tiktok.svg"></a>
-</div>
-</div>
+function buatHalamanJarvis(){
+  if (document.getElementById("jarvis")) return;
 
-<div>
-<h4>NAVIGASI</h4>
-<a href="#bukti">Berita</a>
-<a href="#penawaran">Agenda</a>
-<a href="#identitas">Direktori</a>
-<a href="#bukti">Galeri Acara</a>
-<a href="#tim">Keanggotaan</a>
-</div>
+  const halaman = document.createElement("main");
+  halaman.className = "halaman";
+  halaman.id = "jarvis";
+  halaman.innerHTML = `
+    <p class="label">TEKNOLOGI & DESAIN &gt; JARVIS</p>
+    <h1>JARVIS, <span>Asisten AI Stark</span></h1>
+    <p class="sub">Jarvis adalah asisten laboratorium berbasis AI yang membantu insinyur Stark merancang, menguji, dan memantau sistem Arc Reactor secara real time.</p>
 
-<div>
-<h4>INFORMASI</h4>
-<a href="#arah">Tentang Kami</a>
-<a href="#kontak">Kebijakan Privasi</a>
-<a href="#kontak">Syarat dan Ketentuan</a>
-<a href="#kontak">Hubungi Kami</a>
-<a href="#penawaran">Pertanyaan Umum</a>
-</div>
+    <div class="hologram-wrap">
+      <div class="hologram">
+        <div class="holo-ring r1"></div>
+        <div class="holo-ring r2"></div>
+        <div class="holo-ring r3"></div>
+        <div class="holo-inti"></div>
+        <div class="holo-scan"></div>
+      </div>
+      <div class="holo-teks" id="holoTeks">MENYIAPKAN SISTEM...</div>
+      <div class="holo-bar"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="holo-tombol">
+        <button class="btn" type="button" onclick="perintahJarvis('status')">Cek Status Sistem</button>
+        <button class="btn ghost" type="button" onclick="perintahJarvis('reaktor')">Cek Arc Reactor</button>
+        <button class="btn ghost" type="button" onclick="perintahJarvis('lab')">Mode Laboratorium</button>
+      </div>
+      <p class="holo-status" id="holoStatus">Klik salah satu tombol di atas untuk memberi perintah ke Jarvis.</p>
+    </div>
 
-<div>
-<h4>BUSINESS CONTACT</h4>
-<div class="kontak-item"><b>PT Stark Industries Indonesia</b></div>
-<div class="kontak-item">Stark Tower, Jl. Teknologi No. 1, Jakarta, DKI Jakarta</div>
-<div class="kontak-item">Phone : +62 21 5550 1940</div>
-<div class="kontak-item"><span>General Inquiry :</span><b>halo@starkindustries.co.id</b></div>
-<div class="kontak-item"><span>Support :</span><b>support@starkindustries.co.id</b></div>
-</div>
-</div>
+    <h2>Apa yang bisa <span>Jarvis lakukan?</span></h2>
+    <div class="grid">
+      <div class="card"><p class="num">01</p><h3>Monitoring real time</h3><p>Memantau suhu, daya, dan stabilitas Arc Reactor 24 jam, langsung memberi peringatan kalo ada anomali.</p></div>
+      <div class="card"><p class="num">02</p><h3>Simulasi desain</h3><p>Menguji desain reaktor baru dalam simulasi sebelum prototipe fisik dibuat, menghemat waktu dan biaya.</p></div>
+      <div class="card"><p class="num">03</p><h3>Asisten suara</h3><p>Insinyur bisa bertanya, minta data, dan memberi perintah tanpa berhenti dari pekerjaan di laboratorium.</p></div>
+    </div>
 
-<div class="footer-bawah">
-<span>© 2026 Stark Industries, Profil Perusahaan</span>
-<span><a href="#kontak">Kebijakan Privasi</a> &nbsp;|&nbsp; <a href="#kontak">Syarat dan Ketentuan</a></span>
-</div>
-`;
-const footerLama = document.querySelector("footer");
-footerLama.replaceWith(footerBaru);
-</script>
-<style>
-@media(min-width:1241px){
-  /* Ruang kanan cuma buat section Identitas, section lain balik lebar */
-  .hero,.section,footer,.bawah{margin-right:auto !important}
-  #identitas{margin-right:340px !important}
-  .sidebar{
-    position:absolute !important;
-    max-height:none !important;
-    overflow:visible !important;
+    <h2>Di <span>laboratorium</span></h2>
+    <p>Di Stark Research Center Bandung, Jarvis terhubung ke seluruh meja uji. Layar hologram menampilkan model 3D reaktor yang bisa diputar, dibedah per komponen, dan diuji bebannya secara virtual. Tony Stark memakai antarmuka ini untuk berdiskusi dengan Jarvis sambil merancang, bukan sekadar menatap monitor.</p>
+    <p>Setiap perubahan desain langsung dihitung ulang dampaknya: efisiensi naik berapa persen, suhu naik berapa derajat, dan material apa yang paling aman. Itu yang bikin prototipe 30 hari kami bisa tercapai.</p>
+
+    <div class="cta">
+      <a class="btn" onclick="buka('penawaran')">Lihat Arc Reactor</a>
+      <a class="btn ghost" onclick="buka('kontak')">Jadwalkan demo Jarvis</a>
+    </div>
+  `;
+  const footer = document.querySelector("footer, .footer-baru");
+  if (footer) footer.before(halaman);
+  else document.body.appendChild(halaman);
+}
+
+const kalimatJarvis = [
+  "SELAMAT DATANG, TUAN STARK.",
+  "SEMUA SISTEM BERJALAN NORMAL.",
+  "ARC REACTOR STABIL DI 98%.",
+  "MEMINDAI LABORATORIUM...",
+  "SIAP MENERIMA PERINTAH."
+];
+let indeksKalimat = 0;
+function ketikJarvis(){
+  const teks = document.getElementById("holoTeks");
+  if (!teks) return;
+  let i = 0;
+  const isi = kalimatJarvis[indeksKalimat % kalimatJarvis.length];
+  indeksKalimat++;
+  teks.textContent = "";
+  const ketik = setInterval(() => {
+    teks.textContent = isi.slice(0, i);
+    i++;
+    if (i > isi.length) clearInterval(ketik);
+  }, 45);
+}
+function perintahJarvis(perintah){
+  const status = document.getElementById("holoStatus");
+  if (perintah === "status") {
+    ketikJarvis();
+    if (status) status.textContent = "Jarvis: Semua sistem berjalan normal, Sir. Tidak ada anomali terdeteksi.";
+  }
+  if (perintah === "reaktor") {
+    ketikJarvis();
+    if (status) status.textContent = "Jarvis: Arc Reactor stabil di 98%. Suhu inti aman, output daya sesuai target.";
+  }
+  if (perintah === "lab") {
+    ketikJarvis();
+    if (status) status.textContent = "Jarvis: Mode Laboratorium aktif. Model 3D reaktor ditampilkan di hologram.";
   }
 }
+
+// Jarvis jadi halaman sendiri, bukan numpang ke Penawaran
+document.addEventListener("click", (e) => {
+  const target = e.target.closest("a, b");
+  if (target && target.textContent.trim() === "Jarvis") {
+    e.preventDefault();
+    e.stopPropagation();
+    buatHalamanJarvis();
+    if (typeof tutupPanel === "function") tutupPanel();
+    buka("jarvis");
+    setTimeout(ketikJarvis, 400);
+    setInterval(ketikJarvis, 5000);
+  }
+});
+buatHalamanJarvis();
+</script>
+<style>
+/* ANIMASI ARC REACTOR */
+.reaktor-wrap{
+  display:flex; flex-direction:column; align-items:center;
+  padding:48px 20px 32px; margin:30px 0;
+  background:radial-gradient(circle at 50% 45%, rgba(56,189,248,.22), transparent 68%);
+  border:1px solid rgba(56,189,248,.35); border-radius:22px;
+  overflow:hidden;
+}
+.reaktor{
+  width:250px; height:250px; position:relative;
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; animation:reaktorMasuk 1.4s ease .3s forwards;
+}
+@keyframes reaktorMasuk{
+  from{ opacity:0; transform:scale(.7); filter:brightness(0); }
+  60%{ opacity:1; transform:scale(1.04); filter:brightness(1.4); }
+  to{ opacity:1; transform:scale(1); filter:brightness(1); }
+}
+.reaktor-ring{
+  position:absolute; border-radius:50%;
+  border:3px solid rgba(56,189,248,.85);
+  box-shadow:0 0 24px #38BDF8, inset 0 0 24px rgba(56,189,248,.5);
+}
+.reaktor-ring.r1{ inset:0; }
+.reaktor-ring.r2{ inset:22px; border-style:dashed; animation:putar 12s linear infinite; }
+.reaktor-ring.r3{ inset:52px; border-width:2px; animation:putarBalik 9s linear infinite; }
+.reaktor-coil{ position:absolute; width:12px; height:12px; border-radius:50%; background:#7df9ff; box-shadow:0 0 14px #7df9ff; }
+.reaktor-coil:nth-child(1){ top:8px; left:50%; transform:translateX(-50%); }
+.reaktor-coil:nth-child(2){ bottom:8px; left:50%; transform:translateX(-50%); }
+.reaktor-coil:nth-child(3){ left:8px; top:50%; transform:translateY(-50%); }
+.reaktor-coil:nth-child(4){ right:8px; top:50%; transform:translateY(-50%); }
+.reaktor-inti{
+  width:88px; height:88px; border-radius:50%;
+  background:radial-gradient(circle, #fff 0%, #aef6ff 30%, #38BDF8 65%, #0a4db3 100%);
+  box-shadow:0 0 45px #38BDF8, 0 0 110px #38BDF8, 0 0 180px rgba(56,189,248,.7);
+  animation:denyut 2s ease-in-out infinite;
+}
+.reaktor-teks{
+  margin-top:26px; font-family:Orbitron,sans-serif; letter-spacing:3px;
+  color:#7df9ff; font-size:15px; text-align:center;
+}
+.reaktor-output{
+  font-family:Orbitron,sans-serif; font-size:38px; color:#fff;
+  margin-top:10px; text-shadow:0 0 22px #38BDF8;
+}
+.reaktor-tombol{ display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:22px; }
+.reaktor-status{ color:#94A3B8; font-size:14px; margin-top:14px; text-align:center; }
+.reaktor-mati .reaktor-inti{
+  background:#16324f; box-shadow:none; animation:none;
+}
+.reaktor-mati .reaktor-ring{ box-shadow:none; border-color:#274b6d; }
+.reaktor-mati .reaktor-coil{ background:#274b6d; box-shadow:none; }
+.reaktor-mati .reaktor-output{ color:#94A3B8; text-shadow:none; }
 </style>
 
 <script>
-function taruhSidebar(){
-  const sidebar = document.querySelector(".sidebar");
-  const identitas = document.querySelector("#identitas");
-  if (!sidebar || !identitas) return;
-  if (window.innerWidth <= 1240) return;
-  const posisi = identitas.getBoundingClientRect().top + window.scrollY;
-  sidebar.style.top = (posisi + 80) + "px";
-  sidebar.style.right = "20px";
-}
-window.addEventListener("load", taruhSidebar);
-window.addEventListener("resize", taruhSidebar);
-setTimeout(taruhSidebar, 500);
-</script>
-<style>
-.big{
-  text-align:center !important;
-  white-space:normal !important;
-  font-size:clamp(38px,7vw,96px) !important;
-  line-height:1.1 !important;
-  margin:0 auto !important;
-  animation:kedipPelan 4s ease-in-out infinite;
-}
-@keyframes kedipPelan{
-  0%{opacity:1}
-  50%{opacity:.18}
-  100%{opacity:1}
-}
-</style>
+function buatHalamanArc(){
+  if (document.getElementById("arc-reactor")) return;
 
-<script>
-// Matikan animasi geser menyamping yang lama
-if (window.gsap) {
-  gsap.killTweensOf("#bigText");
-  gsap.set("#bigText", { clearProps: "transform" });
+  const halaman = document.createElement("main");
+  halaman.className = "halaman";
+  halaman.id = "arc-reactor";
+  halaman.innerHTML = `
+    <p class="label">PRODUK & LAYANAN &gt; ARC REACTOR</p>
+    <h1>Arc Reactor, <span>sumber energi bersih</span></h1>
+    <p class="sub">Reaktor mini nol emisi yang jadi jantung teknologi Stark. Tenaganya cukup buat satu gedung, satu kawasan industri, sampai satu kota.</p>
+
+    <div class="reaktor-wrap" id="reaktorWrap">
+      <div class="reaktor">
+        <div class="reaktor-ring r1"></div>
+        <div class="reaktor-ring r2">
+          <span class="reaktor-coil"></span><span class="reaktor-coil"></span>
+          <span class="reaktor-coil"></span><span class="reaktor-coil"></span>
+        </div>
+        <div class="reaktor-ring r3"></div>
+        <div class="reaktor-inti"></div>
+      </div>
+      <div class="reaktor-teks">ARC REACTOR AKTIF</div>
+      <div class="reaktor-output" id="reaktorOutput">0 MW</div>
+      <div class="reaktor-tombol">
+        <button class="btn" type="button" onclick="nyalakanReaktor()">Nyalakan Reaktor</button>
+        <button class="btn ghost" type="button" onclick="matikanReaktor()">Matikan Reaktor</button>
+      </div>
+      <p class="reaktor-status" id="reaktorStatus">Output naik dari 0 sampai 120 MW tiap halaman ini dibuka.</p>
+    </div>
+
+    <h2>Kenapa <span>Arc Reactor?</span></h2>
+    <div class="grid">
+      <div class="card"><p class="num">01</p><h3>Nol emisi</h3><p>Tidak ada asap, tidak ada limbah bakar. Energi bersih dari inti reaktor yang stabil.</p></div>
+      <div class="card"><p class="num">02</p><h3>Hemat sampai 60%</h3><p>Rata-rata tagihan listrik klien industri kami turun setengah sampai 60 persen.</p></div>
+      <div class="card"><p class="num">03</p><h3>Kapasitas 120 MW</h3><p>Unit terbesar kami di Bekasi melayani satu kawasan industri penuh.</p></div>
+    </div>
+
+    <h2>Di <span>lapangan</span></h2>
+    <p>Arc Reactor pertama dibuat Tony Stark di bengkelnya, dari komponen terbatas, untuk satu tujuan: membuktikan energi bersih bisa dibuat dalam skala kecil tapi berdampak besar. Sekarang prinsip yang sama dipakai di setiap unit industri kami, dari Stark Tower sampai kawasan industri Bekasi.</p>
+    <p>Setiap unit dipasang insinyur Stark sendiri, dipantau Jarvis 24 jam, dan dirawat berkala. Kalo output turun, tim kami datang sebelum klien sempat menelepon.</p>
+
+    <div class="cta">
+      <a class="btn" onclick="buka('penawaran')">Lihat semua penawaran</a>
+      <a class="btn ghost" onclick="buka('kontak')">Minta penawaran harga</a>
+    </div>
+  `;
+  const footer = document.querySelector("footer, .footer-baru");
+  if (footer) footer.before(halaman);
+  else document.body.appendChild(halaman);
 }
-const bigText = document.querySelector("#bigText");
-if (bigText) bigText.textContent = "STARK INDUSTRIES";
+
+function countingReaktor(){
+  const output = document.getElementById("reaktorOutput");
+  if (!output) return;
+  const mulai = performance.now();
+  function langkah(sekarang){
+    const progres = Math.min((sekarang - mulai) / 1800, 1);
+    const melambat = 1 - Math.pow(1 - progres, 3);
+    output.textContent = Math.round(120 * melambat) + " MW";
+    if (progres < 1) requestAnimationFrame(langkah);
+  }
+  requestAnimationFrame(langkah);
+}
+function nyalakanReaktor(){
+  const wrap = document.getElementById("reaktorWrap");
+  if (!wrap) return;
+  wrap.classList.remove("reaktor-mati");
+  document.getElementById("reaktorStatus").textContent = "Reaktor menyala. Output stabil, suhu inti aman.";
+  countingReaktor();
+}
+function matikanReaktor(){
+  const wrap = document.getElementById("reaktorWrap");
+  if (!wrap) return;
+  wrap.classList.add("reaktor-mati");
+  document.getElementById("reaktorOutput").textContent = "0 MW";
+  document.getElementById("reaktorStatus").textContent = "Reaktor dimatikan. Semua sistem dalam kondisi aman.";
+}
+
+// Arc Reactor jadi halaman sendiri
+document.addEventListener("click", (e) => {
+  const target = e.target.closest("a, b");
+  if (target && target.textContent.trim() === "Arc Reactor") {
+    e.preventDefault();
+    e.stopPropagation();
+    buatHalamanArc();
+    if (typeof tutupPanel === "function") tutupPanel();
+    buka("arc-reactor");
+    setTimeout(countingReaktor, 500);
+  }
+});
+buatHalamanArc();
 </script>
 <style>
-.ring3{display:none !important}
+.footer-baru, footer{
+  background:#fff !important;
+  border-top:1px solid #e3e8f0 !important;
+}
+.footer-grid h4{
+  color:#0a4db3 !important;
+  border-bottom-color:#d7e3f5 !important;
+}
+.footer-grid a, .footer-desc{
+  color:#444 !important;
+}
+.footer-grid a:hover{
+  color:#0a4db3 !important;
+}
+.footer-grid .brand{
+  color:#111 !important;
+}
+.footer-sosmed img{
+  filter:invert(0) !important;
+  opacity:.75;
+}
+.kontak-item{
+  color:#444 !important;
+  border-bottom-color:#e3e8f0 !important;
+}
+.kontak-item b{
+  color:#111 !important;
+}
+.kontak-item span{
+  color:#777 !important;
+}
+.footer-bawah{
+  border-top-color:#e3e8f0 !important;
+  color:#777 !important;
+}
+.footer-bawah a{
+  color:#777 !important;
+}
+.footer-bawah a:hover{
+  color:#0a4db3 !important;
+}
 </style>
 </body>
 </html>
